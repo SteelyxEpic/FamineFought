@@ -42,3 +42,4 @@ func new_customer():
 	{"label": "over", "value": randf_range(50, 100), "color": Color("fd4700ff")},
 ]
 	$text/circle.set_data(eatrange)
+	$text/circle.override_data(60)

@@ -5,16 +5,39 @@ extends Control
 	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
 	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
 ]
-
+@export var displayslices: Array[Dictionary] = [
+	{"label": "under", "value": 45.0, "color": Color("bab100ff")},
+	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
+	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
+]
 @export var point_count: int = 64
 
 func set_data(new_slices: Array[Dictionary]) -> void:
 	slices = new_slices
+	displayslices = slices.duplicate(true)
 	queue_redraw()
-
+	
+func override_data(data: float) -> void:
+	var temp: float = data
+	displayslices.assign(slices.duplicate(true))
+	
+	for i in displayslices:
+		if temp <= 0.0:
+			
+			break
+		if i["value"] - temp < 0.0:
+			temp -= i["value"]
+			i["color"] += Color("8f8f8775")
+		else:
+			i["value"] -= temp
+			displayslices.insert(displayslices.find(i), {"label": "val", "value": temp, "color": i["color"] + Color("8f8f8775")})
+			temp = 0.0
+			
+	
+	queue_redraw()
 func _draw() -> void:
 	var total = 0.0
-	for slice in slices:
+	for slice in displayslices:
 		total += maxf(0.0, float(slice.get("value", 0.0)))
 	if total <= 0.0:
 		return
@@ -23,7 +46,7 @@ func _draw() -> void:
 	var radius = minf(size.x, size.y) * 0.5
 	var start_angle = -PI * 0.5 
 
-	for slice in slices:
+	for slice in displayslices:
 		var val = maxf(0.0, float(slice.get("value", 0.0)))
 		if val <= 0.0:
 			continue

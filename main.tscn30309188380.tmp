@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bajbfxutsmyjb"]
+
+[ext_resource type="Script" uid="uid://1r1fkovnht7g" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://djwohgukcvqw0" path="res://item.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
+[ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="6_7mycd"]
+
+[node name="Main" type="Node2D" unique_id=1225713250]
+script = ExtResource("1_1bvp3")
+
+[node name="Board" type="TextureRect" parent="." unique_id=2050764210]
+offset_left = 354.0
+offset_top = 441.0
+offset_right = 785.0
+offset_bottom = 616.0
+texture = ExtResource("2_h2yge")
+script = ExtResource("3_1bvp3")
+
+[node name="CenterContainer" type="CenterContainer" parent="Board" unique_id=929240611]
+layout_mode = 0
+offset_right = 433.0
+offset_bottom = 175.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Board/CenterContainer" unique_id=207443076]
+layout_mode = 2
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=81068111]
+offset_right = 332.0
+offset_bottom = 651.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1297818730]
+layout_mode = 2
+
+[node name="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1021992634 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Onigiri"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" parent="CenterContainer/VBoxContainer" unique_id=1110137621 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Noodle soup"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" parent="CenterContainer/VBoxContainer" unique_id=649533568 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Pizza slice"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton4" parent="CenterContainer/VBoxContainer" unique_id=233250494 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Cake"
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=88925302]
+offset_left = 818.0
+offset_top = -2.0
+offset_right = 1150.0
+offset_bottom = 649.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2" unique_id=1936528967]
+layout_mode = 2
+
+[node name="TextureButton" parent="CenterContainer2/VBoxContainer" unique_id=1635305876 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Cake slice"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" parent="CenterContainer2/VBoxContainer" unique_id=977888004 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Coffee"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" parent="CenterContainer2/VBoxContainer" unique_id=52801291 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton4" parent="CenterContainer2/VBoxContainer" unique_id=1530834342 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1237465939]
+
+[node name="hover" type="RichTextLabel" parent="CanvasGroup" unique_id=1254673666]
+visible = false
+offset_left = 153.0
+offset_top = 122.0
+offset_right = 376.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 30
+text = "1 remaining"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("6_7mycd")
+
+[node name="reset" type="TextureButton" parent="." unique_id=773569965]
+offset_left = 813.0
+offset_top = 453.00003
+offset_right = 941.0
+offset_bottom = 581.0
+scale = Vector2(0.54717946, 0.46333712)
+texture_normal = ExtResource("2_h2yge")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="reset" unique_id=221892139]
+layout_mode = 0
+offset_left = 1.827554
+offset_top = 131.65353
+offset_right = 52.99906
+offset_bottom = 158.63062
+scale = Vector2(2.5674267, 2.8801193)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+text = "Reset"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=876837234]
+offset_left = 535.0
+offset_top = 32.0
+offset_right = 894.0
+offset_bottom = 242.0
+texture = ExtResource("2_h2yge")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect" unique_id=61960760]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 14.0
+offset_right = 343.0
+offset_bottom = 188.0
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 30

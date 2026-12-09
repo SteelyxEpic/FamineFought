@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://djwohgukcvqw0"]
+
+[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="1_tnite"]
+[ext_resource type="Script" uid="uid://cu7yhxgyewyd8" path="res://item.gd" id="2_ttk8k"]
+
+[node name="item" type="TextureButton" unique_id=1021992634]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_tnite")
+script = ExtResource("2_ttk8k")

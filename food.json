@@ -1,0 +1,6 @@
+{"Onigiri":{"Image":"", "Desc":"", "value":0, "Types":{"sweet": 10}},
+"Noodle soup":{"Image":"", "Desc":"", "value":0, "Types":{"salty":3, "umami":7}},
+"Pizza slice":{"Image":"", "Desc":"", "value":0, "Types":{"salty": 5, "meaty": 5}},
+"Cake":{"Image":"", "Desc":"", "value":0, "Types":{"sweet":5, "creamy":5}},
+"Cake slice":{"Image":"", "Desc":"", "value":0, "Types":{"sweet":5, "creamy":5}},
+"Coffee":{"Image":"", "Desc":"", "value":0, "Types":{"sweet":2, "bitter":5, "caffeine": 3}}}

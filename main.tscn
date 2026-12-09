@@ -1,8 +1,222 @@
 [gd_scene format=3 uid="uid://bajbfxutsmyjb"]
 
-[ext_resource type="PackedScene" uid="uid://dglm6740pptoq" path="res://draganddrop.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://1r1fkovnht7g" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://djwohgukcvqw0" path="res://item.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://30cc14oeamn6" path="res://images/person.png" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cjn8epfacv7q2" path="res://images/bg.png" id="2_272bh"]
+[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
+[ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bxf2niho3e74v" path="res://images/speech.png" id="9_kek77"]
+[ext_resource type="Script" uid="uid://2217pnvnwy07" path="res://circle.gd" id="11_efxa6"]
 
-[node name="Node2D" type="Node2D" unique_id=1225713250]
+[sub_resource type="Animation" id="Animation_efxa6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1120, 284)]
+}
 
-[node name="Node2D" parent="." unique_id=435119386 instance=ExtResource("1_ig7tw")]
-position = Vector2(382, 313)
+[sub_resource type="Animation" id="Animation_dg77c"]
+resource_name = "enter"
+length = 1.875
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.70000005, 1.1333333, 1.48, 1.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1120, 284), Vector2(841.99994, 330), Vector2(777.99994, 256), Vector2(709.99994, 343), Vector2(662, 272), Vector2(601.99994, 298)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ycdy4"]
+_data = {
+&"RESET": SubResource("Animation_efxa6"),
+&"enter": SubResource("Animation_dg77c")
+}
+
+[node name="Main" type="Node2D" unique_id=1225713250]
+script = ExtResource("1_1bvp3")
+
+[node name="Person" type="Sprite2D" parent="." unique_id=1700455926]
+position = Vector2(1120, 284)
+scale = Vector2(0.16058595, 0.16922349)
+texture = ExtResource("2_4c57u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Person" unique_id=1204653206]
+libraries/ = SubResource("AnimationLibrary_ycdy4")
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=1154408376]
+position = Vector2(608, 330)
+scale = Vector2(0.3405196, 0.2602273)
+texture = ExtResource("2_272bh")
+
+[node name="Board" type="TextureRect" parent="." unique_id=2050764210]
+offset_left = 295.0
+offset_top = 399.0
+offset_right = 916.0
+offset_bottom = 650.0
+texture = ExtResource("3_5vw27")
+expand_mode = 1
+script = ExtResource("3_1bvp3")
+
+[node name="CenterContainer3" type="CenterContainer" parent="Board" unique_id=929240611]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 30.0
+offset_right = 502.0
+offset_bottom = 218.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Board/CenterContainer3" unique_id=207443076]
+layout_mode = 2
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=81068111]
+offset_left = 65.0
+offset_right = 264.0
+offset_bottom = 651.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1297818730]
+layout_mode = 2
+
+[node name="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1021992634 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Onigiri"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" parent="CenterContainer/VBoxContainer" unique_id=1110137621 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Noodle soup"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" parent="CenterContainer/VBoxContainer" unique_id=649533568 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Pizza slice"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton4" parent="CenterContainer/VBoxContainer" unique_id=233250494 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Cake"
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=88925302]
+visible = false
+offset_left = 893.0
+offset_top = -2.0
+offset_right = 1098.0
+offset_bottom = 649.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2" unique_id=1936528967]
+layout_mode = 2
+
+[node name="TextureButton" parent="CenterContainer2/VBoxContainer" unique_id=1635305876 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Cake slice"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" parent="CenterContainer2/VBoxContainer" unique_id=977888004 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+food = "Coffee"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" parent="CenterContainer2/VBoxContainer" unique_id=52801291 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton4" parent="CenterContainer2/VBoxContainer" unique_id=1530834342 instance=ExtResource("1_ig7tw")]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1237465939]
+
+[node name="hover" type="RichTextLabel" parent="CanvasGroup" unique_id=1254673666]
+visible = false
+offset_left = 153.0
+offset_top = 122.0
+offset_right = 376.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 30
+text = "1 remaining"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("6_7mycd")
+
+[node name="reset" type="TextureButton" parent="." unique_id=773569965]
+offset_left = 969.0
+offset_top = 470.0
+offset_right = 1097.0
+offset_bottom = 598.0
+scale = Vector2(0.54717946, 0.46333712)
+texture_normal = ExtResource("2_h2yge")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="reset" unique_id=221892139]
+layout_mode = 0
+offset_left = 1.827554
+offset_top = 131.65353
+offset_right = 52.99906
+offset_bottom = 158.63062
+scale = Vector2(2.5674267, 2.8801193)
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+text = "Reset"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="text" type="TextureRect" parent="." unique_id=876837234]
+offset_left = 524.0
+offset_top = 21.0
+offset_right = 967.0
+offset_bottom = 278.0
+texture = ExtResource("9_kek77")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="text" unique_id=61960760]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 71.0
+offset_right = 338.0
+offset_bottom = 179.0
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="text" unique_id=380822969]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 5.0
+offset_right = 629.0
+offset_bottom = 69.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 40
+text = "Requires "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="circle" type="Control" parent="text" unique_id=285220819]
+anchors_preset = 0
+offset_left = 421.0
+offset_top = 82.0
+offset_right = 571.0
+offset_bottom = 232.0
+script = ExtResource("11_efxa6")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dglm6740pptoq"]
+
+[ext_resource type="Script" uid="uid://bu4rb8gubmdax" path="res://draganddrop.gd" id="1_70u83"]
+[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="2_eyk7m"]
+
+[node name="Node2D" type="Sprite2D" unique_id=77360006]
+modulate = Color(1, 1, 1, 0.54509807)
+texture = ExtResource("2_eyk7m")
+script = ExtResource("1_70u83")

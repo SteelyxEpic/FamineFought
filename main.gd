@@ -13,10 +13,28 @@ var personality
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$reset.mouse_entered.connect(func():
+		$reset.flip_h = true)
+	$reset.mouse_exited.connect(func():
+		$reset.flip_h = false)
+	$reset.pressed.connect(func():
+		Global.emit_signal("reset")
+	)
+	Global.foodgiven.connect(check)
 	await get_tree().process_frame
 	new_customer()
 
-
+func check(x):
+	if x > slices[0]["value"]:
+		if x - slices[0]["value"] > slices[1]["value"]:
+			custext.get_child(0).text = "Too much..."
+		else:
+			custext.get_child(0).text = "Thanks!"
+	else:
+		custext.get_child(0).text = "Not enough..."
+	$Person/AnimationPlayer.play("leave")
+	await $Person/AnimationPlayer.animation_finished
+	new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
 	$Person/AnimationPlayer.play("enter")

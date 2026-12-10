@@ -4,17 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://djwohgukcvqw0" path="res://item.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://30cc14oeamn6" path="res://images/person.png" id="2_4c57u"]
 [ext_resource type="Texture2D" uid="uid://cjn8epfacv7q2" path="res://images/bg.png" id="2_272bh"]
-[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
+[ext_resource type="Texture2D" uid="uid://tw6816icwavr" path="res://images/window.png" id="4_2cqfq"]
 [ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://buynugujkclud" path="res://images/onigiri.png" id="7_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dyd7qllpdd6m2" path="res://images/noodlesoup.png" id="8_w48qg"]
 [ext_resource type="Texture2D" uid="uid://c3f5qm8spfkw3" path="res://images/pizza.png" id="9_2cqfq"]
-[ext_resource type="Texture2D" uid="uid://bxf2niho3e74v" path="res://images/speech.png" id="9_kek77"]
 [ext_resource type="Texture2D" uid="uid://bv3yl8tw5yreg" path="res://images/cake.png" id="9_vivmo"]
 [ext_resource type="Script" uid="uid://2217pnvnwy07" path="res://circle.gd" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://v6vk6wqsabp1" path="res://images/reset.png" id="13_vivmo"]
+[ext_resource type="Texture2D" uid="uid://b4a8a7f3g8iyf" path="res://images/chat.png" id="15_2cqfq"]
 
 [sub_resource type="Animation" id="Animation_efxa6"]
 length = 0.001
@@ -47,10 +48,27 @@ tracks/0/keys = {
 "values": [Vector2(1120, 284), Vector2(841.99994, 330), Vector2(777.99994, 256), Vector2(709.99994, 343), Vector2(662, 272), Vector2(601.99994, 298)]
 }
 
+[sub_resource type="Animation" id="Animation_2cqfq"]
+resource_name = "leave"
+length = 1.665
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.1333333, 1.665, 1.6666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(601.99994, 298), Vector2(524, 256), Vector2(408, 316), Vector2(289, 302), Vector2(282, 281)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ycdy4"]
 _data = {
 &"RESET": SubResource("Animation_efxa6"),
-&"enter": SubResource("Animation_dg77c")
+&"enter": SubResource("Animation_dg77c"),
+&"leave": SubResource("Animation_2cqfq")
 }
 
 [node name="Main" type="Node2D" unique_id=1225713250]
@@ -68,6 +86,19 @@ libraries/ = SubResource("AnimationLibrary_ycdy4")
 position = Vector2(608, 330)
 scale = Vector2(0.3405196, 0.2602273)
 texture = ExtResource("2_272bh")
+
+[node name="window" type="Control" parent="Bg" unique_id=1797714774]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -657.81824
+offset_top = -441.9214
+offset_right = 604.9579
+offset_bottom = 238.2533
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1834419283]
+visible = false
+position = Vector2(597, 291)
+texture = ExtResource("4_2cqfq")
 
 [node name="Board" type="TextureRect" parent="." unique_id=2050764210]
 offset_left = 295.0
@@ -175,7 +206,9 @@ offset_top = 470.0
 offset_right = 1097.0
 offset_bottom = 598.0
 scale = Vector2(0.54717946, 0.46333712)
-texture_normal = ExtResource("2_h2yge")
+texture_normal = ExtResource("13_vivmo")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="reset" unique_id=221892139]
 layout_mode = 0
@@ -191,30 +224,29 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="text" type="TextureRect" parent="." unique_id=876837234]
-visible = false
-offset_left = 524.0
-offset_top = 21.0
-offset_right = 967.0
-offset_bottom = 278.0
-texture = ExtResource("9_kek77")
+offset_left = 492.0
+offset_top = -4.0
+offset_right = 935.0
+offset_bottom = 253.0
+texture = ExtResource("15_2cqfq")
 expand_mode = 1
+flip_h = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="text" unique_id=61960760]
 layout_mode = 0
-offset_left = 91.0
-offset_top = 71.0
-offset_right = 338.0
+offset_left = 86.0
+offset_top = 51.0
+offset_right = 393.0
 offset_bottom = 179.0
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
-theme_override_font_sizes/normal_font_size = 25
-fit_content = true
+theme_override_font_sizes/normal_font_size = 30
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="text" unique_id=380822969]
 layout_mode = 0
-offset_left = 387.0
-offset_top = 5.0
-offset_right = 629.0
-offset_bottom = 69.0
+offset_left = 398.0
+offset_top = 27.0
+offset_right = 640.0
+offset_bottom = 91.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 40
@@ -225,13 +257,13 @@ vertical_alignment = 1
 
 [node name="circle" type="Control" parent="text" unique_id=285220819]
 anchors_preset = 0
-offset_left = 421.0
-offset_top = 82.0
-offset_right = 571.0
-offset_bottom = 232.0
+offset_left = 439.0
+offset_top = 89.0
+offset_right = 589.0
+offset_bottom = 239.0
 script = ExtResource("11_efxa6")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1195299756]
+[node name="combos" type="RichTextLabel" parent="." unique_id=1195299756]
 offset_left = 909.0
 offset_top = 307.0
 offset_right = 1105.0

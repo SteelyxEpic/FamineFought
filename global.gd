@@ -1,6 +1,8 @@
 extends Node
 
 signal check
+signal reset
+signal foodgiven(fullness:float)
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
 var Combos = ["Crazy Saltiness", "Flavourbomb", "Sweet tooth", "Meat lover", "Cream deluxe"]
 

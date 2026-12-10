@@ -4,9 +4,12 @@ var mousein:bool = false
 const ITEM = preload("uid://djwohgukcvqw0")
 var offset: Vector2
 var ori: Vector2
+var inwindow = false
+var fullness := 0.0
 
 func _ready() -> void:
 	Global.check.connect(check)
+	Global.reset.connect(reset)
 	ori = global_position
 	mouse_entered.connect(func(): 
 		mousein = true
@@ -18,10 +21,16 @@ func _ready() -> void:
 			$"..".current.board = null)
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse1hold") and mousein:
+		mouse_filter = MOUSE_FILTER_IGNORE
 		modulate.a = 0.5
 		offset = global_position - get_global_mouse_position()
-	if Input.is_action_just_released("mouse1hold"):
+	if Input.is_action_just_released("mouse1hold") and offset != Vector2.ZERO:
+		mouse_filter = MOUSE_FILTER_PASS
 		modulate.a = 1
+		var rect: Rect2 = $"../Bg/window".get_global_rect()
+		if get_global_rect().get_center().distance_to(rect.get_center()) < 50:
+			Global.emit_signal("foodgiven", fullness)
+			reset(false)
 		global_position = ori
 		offset = Vector2.ZERO
 	if abs(offset.length()) > 0:
@@ -42,7 +51,7 @@ func enter(target:TextureButton):
 
 func check():
 	await get_tree().process_frame
-	var fullness := 0.0
+	fullness = 0.0
 	var foods = []
 	
 	for i in $CenterContainer3/HBoxContainer.get_children():
@@ -52,9 +61,9 @@ func check():
 		foods.append(value)
 	var checking = checkfood(foods)
 	print(checking[0])
-	$"../RichTextLabel".text = ""
+	$"../combos".text = ""
 	for i in checking[0]:
-		$"../RichTextLabel".text += "\n" + i
+		$"../combos".text += "\n" + i
 	var multi = checking[1]
 	for i in foods:
 		var total := 0.0
@@ -65,9 +74,15 @@ func check():
 				fullness += (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
 			else:
 				fullness += (i[x] * multi[x]) / total
-	print (fullness)
 	var tween = create_tween()
 	tween.tween_method($"../text/circle".override_data, 0.0, fullness, 0.5)
+
+func reset(full = true):
+	for i in $CenterContainer3/HBoxContainer.get_children():
+		i.queue_free()
+		if full:
+			i.par.amount += 1
+	Global.emit_signal("check")
 
 func checkfood(foods:Array):
 	var types = []

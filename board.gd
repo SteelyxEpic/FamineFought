@@ -43,17 +43,86 @@ func enter(target:TextureButton):
 func check():
 	await get_tree().process_frame
 	var fullness := 0.0
+	var foods = []
 	
 	for i in $CenterContainer3/HBoxContainer.get_children():
 		var food = Global.load_json("food.json")
 		var cur = food[i.par.food]
 		var value = Global.foodcheck(cur)
+		foods.append(value)
+	var checking = checkfood(foods)
+	print(checking[0])
+	$"../RichTextLabel".text = ""
+	for i in checking[0]:
+		$"../RichTextLabel".text += "\n" + i
+	var multi = checking[1]
+	for i in foods:
 		var total := 0.0
 		for x in $"..".requirements.keys():
 			total += $"..".requirements[x]
-		for x in $"..".requirements.keys():
-			if value.has(x):
-				fullness += value[x] * $"..".requirements[x] / total
+		for x in i.keys():
+			if $"..".requirements.has(x):
+				fullness += (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
+			else:
+				fullness += (i[x] * multi[x]) / total
 	print (fullness)
 	var tween = create_tween()
 	tween.tween_method($"../text/circle".override_data, 0.0, fullness, 0.5)
+
+func checkfood(foods:Array):
+	var types = []
+	var multiplier = {}
+	var count = {}
+	var topcount = {}
+	var type = Global.load_json("types.json")
+	for i in type:
+		multiplier[i] = 1
+	for i in type:
+		count[i] = 0
+	for i in type:
+		topcount[i] = 0
+	if foods.is_empty():
+		return [[],multiplier]
+	for i in foods:
+		for x in type:
+			if i.get(x, 0) > 0:
+				count[x] += 1
+		var best_stat = ""
+		var best_val := 0.0
+		for stat_name in type:
+			var val := float(i.get(stat_name, 0))
+			if val > best_val:
+				best_val = val
+				best_stat = stat_name
+		topcount[best_stat] += 1
+	# multipling time!
+	if count["sweet"] >= 2:
+		types.append("Sweet tooth")
+		multiplier["sweet"] *= 1.5
+		multiplier["salty"] *= 0.75
+	if count["meaty"] >= 2:
+		types.append("Meat lover")
+		multiplier["sweet"] *= 0.8
+		multiplier["salty"] *= 1.25
+		multiplier["meaty"] *= 1.25
+	if count["umami"] == 3:
+		types.append("Flavourbomb")
+		multiplier["salty"] *= 1.5
+		multiplier["umami"] *= 1.5
+	if topcount["creamy"] >= 2:
+		types.append("Cream deluxe")
+		multiplier["sweet"] *= 1.5
+		multiplier["creamy"] *= 1.5
+	if topcount["salty"] >= 2:
+		types.append("Crazy Saltiness")
+		multiplier["salty"] *= 1.5
+	if count["caffeine"] >= 2:
+		types.append("Caffiene overload")
+		multiplier["caffeine"] *= 1.5
+		multiplier["bitter"] *= 1.5
+	if topcount["sour"] >= 2:
+		types.append("Plump sourness")
+		multiplier["sour"] *= 1.5
+		multiplier["salty"] *= 0.75
+		multiplier["sweet"] *= 0.75
+	return [types, multiplier]

@@ -1,7 +1,8 @@
 extends Node
 
 signal check
-var personalities = ["","picky", "food lover"]
+var personalities = ["picky", "Food lover", "Critics", "Rich"]
+var Combos = ["Crazy Saltiness", "Flavourbomb", "Sweet tooth", "Meat lover", "Cream deluxe"]
 
 func load_json(file_path: String):
 	if not FileAccess.file_exists(file_path):
@@ -19,5 +20,4 @@ func foodcheck(food) -> Dictionary:
 	var value = food["Types"].duplicate(true)
 	for i in value.keys():
 		value[i] = (value[i] / total) * food["value"]
-	print (value)
 	return value

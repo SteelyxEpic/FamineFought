@@ -9,7 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
 [ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://buynugujkclud" path="res://images/onigiri.png" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://dyd7qllpdd6m2" path="res://images/noodlesoup.png" id="8_w48qg"]
+[ext_resource type="Texture2D" uid="uid://c3f5qm8spfkw3" path="res://images/pizza.png" id="9_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bxf2niho3e74v" path="res://images/speech.png" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://bv3yl8tw5yreg" path="res://images/cake.png" id="9_vivmo"]
 [ext_resource type="Script" uid="uid://2217pnvnwy07" path="res://circle.gd" id="11_efxa6"]
 
 [sub_resource type="Animation" id="Animation_efxa6"]
@@ -95,21 +99,25 @@ layout_mode = 2
 
 [node name="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1021992634 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
+texture_normal = ExtResource("7_dg77c")
 food = "Onigiri"
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton2" parent="CenterContainer/VBoxContainer" unique_id=1110137621 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
+texture_normal = ExtResource("8_w48qg")
 food = "Noodle soup"
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton3" parent="CenterContainer/VBoxContainer" unique_id=649533568 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
+texture_normal = ExtResource("9_2cqfq")
 food = "Pizza slice"
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton4" parent="CenterContainer/VBoxContainer" unique_id=233250494 instance=ExtResource("1_ig7tw")]
 layout_mode = 2
+texture_normal = ExtResource("9_vivmo")
 food = "Cake"
 metadata/_edit_use_anchors_ = true
 
@@ -222,3 +230,23 @@ offset_top = 82.0
 offset_right = 571.0
 offset_bottom = 232.0
 script = ExtResource("11_efxa6")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1195299756]
+offset_left = 909.0
+offset_top = 307.0
+offset_right = 1105.0
+offset_bottom = 456.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+text = "dfdasfa"
+
+[node name="Personality" type="RichTextLabel" parent="." unique_id=1701760686]
+offset_left = 909.0
+offset_top = 263.0
+offset_right = 1105.0
+offset_bottom = 304.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+text = "dfdasfa"
+horizontal_alignment = 1
+vertical_alignment = 1

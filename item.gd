@@ -22,6 +22,7 @@ func _ready() -> void:
 func press():
 	var instance = DRAGANDDROP.instantiate()
 	main.current = instance
+	instance.texture = texture_normal
 	add_child(instance)
 	if par:
 		self_modulate.a = 0

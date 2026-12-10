@@ -3,7 +3,13 @@ extends Node2D
 var current
 @onready var custext: TextureRect = $text
 @onready var person: Sprite2D = $Person
-
+@export var slices: Array[Dictionary] = [
+	{"label": "under", "value": 45.0, "color": Color("bab100ff")},
+	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
+	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
+]
+var requirements = {}
+var personality
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,14 +17,15 @@ func _ready() -> void:
 	new_customer()
 
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
 	$Person/AnimationPlayer.play("enter")
 	await $Person/AnimationPlayer.animation_finished
+	personality = Global.personalities.pick_random()
+	$Personality.text = personality
 	custext.show()
 	var type = Global.load_json("types.json")
-	var requirements = {}
+	requirements = {}
 	for i in range(0, randi_range(1, 4)):
 		requirements[type.pick_random()] = randi_range(1, 10)
 	var temptext = ""
@@ -36,10 +43,10 @@ func new_customer():
 			temptext += "A little "
 		temptext += key
 	custext.get_child(0).text = "give me something " + temptext
-	var eatrange: Array[Dictionary] = [
+	slices = [
 	{"label": "under", "value": randf_range(50, 100), "color": Color("bab100ff")},
 	{"label": "just right", "value": randf_range(50, 100), "color": Color("00ab6aff")},
-	{"label": "over", "value": randf_range(50, 100), "color": Color("fd4700ff")},
+	{"label": "over", "value": randf_range(50, 100), "color": Color("fd4700ff")}
 ]
-	$text/circle.set_data(eatrange)
-	$text/circle.override_data(60)
+	$text/circle.set_data(slices)
+	Global.emit_signal("check")

@@ -1,5 +1,7 @@
 extends Node
 
+signal check
+var personalities = ["","picky", "food lover"]
 
 func load_json(file_path: String):
 	if not FileAccess.file_exists(file_path):
@@ -8,5 +10,14 @@ func load_json(file_path: String):
 
 	var json_text = FileAccess.get_file_as_string(file_path)
 	var data = JSON.parse_string(json_text)
-	
 	return data
+
+func foodcheck(food) -> Dictionary:
+	var total := 0.0
+	for i in food["Types"].values():
+		total += i
+	var value = food["Types"].duplicate(true)
+	for i in value.keys():
+		value[i] = (value[i] / total) * food["value"]
+	print (value)
+	return value

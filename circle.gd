@@ -1,25 +1,16 @@
 extends Control
 
-@export var slices: Array[Dictionary] = [
-	{"label": "under", "value": 45.0, "color": Color("bab100ff")},
-	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
-	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
-]
-@export var displayslices: Array[Dictionary] = [
-	{"label": "under", "value": 45.0, "color": Color("bab100ff")},
-	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
-	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
-]
+
+@export var displayslices: Array[Dictionary] = []
 @export var point_count: int = 64
 
 func set_data(new_slices: Array[Dictionary]) -> void:
-	slices = new_slices
-	displayslices = slices.duplicate(true)
+	displayslices = new_slices.duplicate(true)
 	queue_redraw()
 	
 func override_data(data: float) -> void:
 	var temp: float = data
-	displayslices.assign(slices.duplicate(true))
+	displayslices.assign($"../..".slices.duplicate(true))
 	
 	for i in displayslices:
 		if temp <= 0.0:

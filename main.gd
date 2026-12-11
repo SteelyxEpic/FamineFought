@@ -26,6 +26,8 @@ func _ready() -> void:
 	for i in range(len( Global.current)):
 		$CenterContainer/VBoxContainer.get_child(i).texture_normal = load(food[Global.current[i]]["Image"])
 		$CenterContainer/VBoxContainer.get_child(i).food = Global.current[i]
+	Global.RemoveMinThreshold.connect(func():
+		slicesmod[0] *= 0)
 	Global.IncreaseJustRightThreshold.connect(func():
 		slicesmod[0] *= 0.75
 		slicesmod[1] *= 1.5
@@ -46,9 +48,15 @@ func check(x):
 	if x > slices[0]["value"]:
 		if x - slices[0]["value"] > slices[1]["value"]:
 			custext.get_child(0).text = "Too much..."
+			var blehaudio := AudioStreamPlayer.new()
+			blehaudio.stream = load("res://sounds/bleh.wav")
+			blehaudio.bus = "SFX"
+			blehaudio.finished.connect(blehaudio.queue_free)
+			add_child(blehaudio)
+			blehaudio.play()
 		else:
 			Global.money += 10 #temp
-			print ((x - slices[0]["value"]) / slices[1]["value"])
+			var treshold = (x - slices[0]["value"]) / slices[1]["value"]
 			freeze_frame()
 			$flash.show()
 			var tweens = create_tween()
@@ -65,6 +73,33 @@ func check(x):
 			audio.finished.connect(audio.queue_free)
 			add_child(audio)
 			audio.play()
+			var mmaudio := AudioStreamPlayer.new()
+			mmaudio.stream = load("res://sounds/mmmm.wav")
+			mmaudio.bus = "SFX"
+			mmaudio.finished.connect(mmaudio.queue_free)
+			add_child(mmaudio)
+			mmaudio.play()
+			var combo = Global.load_json("combo.json")
+			for i in Global.currentcombos:
+				var evolve = true
+				for y in combo[i]["Evo"]["Requirements"].get("zero", []):
+					if Global.board.flavour.has(y):
+						evolve = false
+						break
+				if combo[i]["Evo"]["Requirements"].get("most", false):
+					if combo[i]["Evo"]["Requirements"]["most"] != Global.board.most:
+						evolve = false
+				var Threshold = combo[i]["Evo"]["Requirements"].get("Threshold", 0)
+				if (treshold < Threshold and Threshold > 0) or (treshold > Threshold and Threshold < 0):
+					evolve = false
+				if evolve:
+					var tada := AudioStreamPlayer.new()
+					tada.stream = load("res://sounds/tada.wav")
+					tada.bus = "SFX"
+					tada.finished.connect(tada.queue_free)
+					add_child(tada)
+					tada.play()
+					Global.Comboevo.append(i)
 			custext.get_child(0).text = "Thanks!"
 	else:
 		Global.money += 10 #temp

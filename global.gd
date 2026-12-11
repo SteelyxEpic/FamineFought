@@ -7,9 +7,11 @@ signal foodgiven(fullness:float)
 
 # modifiers
 signal IncreaseJustRightThreshold
+signal RemoveMinThreshold
 
 var current = []
 var board
+var flavours
 var money: int = 0:
 	set(new_value):
 		if money < new_value:
@@ -29,7 +31,8 @@ var money: int = 0:
 		money = new_value
 
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
-var Comboevo = ["Crazy Saltiness", "Flavourbomb", "Sweet Tooth", "Meat Lover", "Cream Deluxe"]
+var currentcombos = []
+var Comboevo = []
 
 func load_json(file_path: String):
 	if not FileAccess.file_exists(file_path):
@@ -48,3 +51,19 @@ func foodcheck(food) -> Dictionary:
 	for i in value.keys():
 		value[i] = (value[i] / total) * food["value"]
 	return value
+	
+
+func highestvalue(dict: Dictionary):
+	flavours = dict
+	if dict.is_empty():
+		return {"key": "", "value": 0}
+		
+	var max_key = null
+	var max_val = -INF
+	
+	for key in dict:
+		if dict[key] > max_val:
+			max_val = dict[key]
+			max_key = key
+			
+	return {"key": max_key, "value": max_val}

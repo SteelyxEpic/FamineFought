@@ -6,8 +6,9 @@ var offset: Vector2
 var ori: Vector2
 var inwindow = false
 var hovering = false
-var most := ["", 0]
+var most := ""
 var fullness := 0.0
+var flavour = {}
 
 func _ready() -> void:
 	
@@ -18,7 +19,7 @@ func _ready() -> void:
 	ori = global_position
 	mouse_entered.connect(func(): 
 		mousein = true
-		if $"..".current:
+		if $"..".current and $CenterContainer3/HBoxContainer.get_child_count() < 3:
 			$"..".current.board = self)
 	mouse_exited.connect(func(): 
 		mousein = false
@@ -58,21 +59,21 @@ func enter(target:TextureButton):
 func check():
 	await get_tree().process_frame
 	fullness = 0.0
-	most.assign(["", 0])
 	var foods = []
-	
+	Global.currentcombos = []
+		
 	for i in $CenterContainer3/HBoxContainer.get_children():
 		var food = Global.load_json("food.json")
 		var cur = food[i.par.food]
 		var value = Global.foodcheck(cur)
 		foods.append(value)
 	var checking = checkfood(foods)
-	print(checking[0])
-	$"../Requirements/combos".text = "[color=#ffffff]"
+	print(Global.currentcombos)
+	$"../Requirements/combos".text = "[color=#000000]"
 	for i in checking[0]:
 		$"../Requirements/combos".text += "\n" + i
 	var multi = checking[1]
-	var flavour = {}
+	flavour = {}
 	for i in foods:
 		var total := 0.0
 		for x in $"..".requirements.keys():
@@ -85,8 +86,7 @@ func check():
 				value = (i[x] * multi[x]) / total
 			flavour[x] = flavour.get(x, 0) + value
 			fullness += value
-	print(flavour)
-		
+	most = Global.highestvalue(flavour)["key"]
 	var tween = create_tween()
 	tween.tween_method($"../Requirements/circle".override_data, 0.0, fullness, 0.5)
 
@@ -154,6 +154,7 @@ func checkfood(foods:Array):
 					Global.emit_signal(effect)
 						
 			else:
+				Global.currentcombos.append(i)
 				types.append(i)
 				for combomult in combo[i]["Increase"].keys():
 					multiplier[combomult] *= combo[i]["Increase"][combomult]

@@ -3,8 +3,11 @@ extends Node
 signal check
 signal reset
 signal foodgiven(fullness:float)
+
+# modifiers
+signal IncreaseJustRightThreshold
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
-var Combos = ["Crazy Saltiness", "Flavourbomb", "Sweet tooth", "Meat lover", "Cream deluxe"]
+var Comboevo = ["Crazy Saltiness", "Flavourbomb", "Sweet Tooth", "Meat Lover", "Cream Deluxe"]
 
 func load_json(file_path: String):
 	if not FileAccess.file_exists(file_path):

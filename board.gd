@@ -37,6 +37,7 @@ func _process(_delta: float) -> void:
 		global_position = get_global_mouse_position() + offset
 
 func enter(target:TextureButton):
+	$AudioStreamPlayer2D.play()
 	var item:TextureButton = ITEM.instantiate()
 	item.texture_normal = target.texture_normal
 	item.main = target.main
@@ -82,6 +83,13 @@ func reset(full = true):
 		i.queue_free()
 		if full:
 			i.par.amount += 1
+	if full:
+		var audio := AudioStreamPlayer.new()
+		audio.stream = load("res://sounds/discard.wav")
+		audio.bus = "SFX"
+		audio.finished.connect(audio.queue_free)
+		add_child(audio)
+		audio.play()
 	Global.emit_signal("check")
 
 func checkfood(foods:Array):
@@ -111,33 +119,27 @@ func checkfood(foods:Array):
 				best_stat = stat_name
 		topcount[best_stat] += 1
 	# multipling time!
-	if count["sweet"] >= 2:
-		types.append("Sweet tooth")
-		multiplier["sweet"] *= 1.5
-		multiplier["salty"] *= 0.75
-	if count["meaty"] >= 2:
-		types.append("Meat lover")
-		multiplier["sweet"] *= 0.8
-		multiplier["salty"] *= 1.25
-		multiplier["meaty"] *= 1.25
-	if count["umami"] == 3:
-		types.append("Flavourbomb")
-		multiplier["salty"] *= 1.5
-		multiplier["umami"] *= 1.5
-	if topcount["creamy"] >= 2:
-		types.append("Cream deluxe")
-		multiplier["sweet"] *= 1.5
-		multiplier["creamy"] *= 1.5
-	if topcount["salty"] >= 2:
-		types.append("Crazy Saltiness")
-		multiplier["salty"] *= 1.5
-	if count["caffeine"] >= 2:
-		types.append("Caffiene overload")
-		multiplier["caffeine"] *= 1.5
-		multiplier["bitter"] *= 1.5
-	if topcount["sour"] >= 2:
-		types.append("Plump sourness")
-		multiplier["sour"] *= 1.5
-		multiplier["salty"] *= 0.75
-		multiplier["sweet"] *= 0.75
+	var combo = Global.load_json("combo.json")
+	for i in combo.keys():
+		var allowcombo = true
+		for top in combo[i]["Requirements"].get("Top", {}).keys():
+			if topcount[top] < combo[i]["Requirements"]["Top"][top]:
+				allowcombo = false
+				break
+		for contain in combo[i]["Requirements"].get("Contains", {}).keys():
+			if count[contain] < combo[i]["Requirements"]["Contains"][contain]:
+				allowcombo = false
+				break
+		if allowcombo:
+			if Global.Comboevo.has(i):
+				types.append(combo[i]["Evo"]["name"])
+				for combomult in combo[i]["Evo"]["Increase"].keys():
+					multiplier[combomult] *= combo[i]["Evo"]["Increase"][combomult]
+				for effect in combo[i]["Evo"].get("Effects", []):
+					Global.emit_signal("IncreaseJustRightThreshold")
+						
+			else:
+				types.append(i)
+				for combomult in combo[i]["Increase"].keys():
+					multiplier[combomult] *= combo[i]["Increase"][combomult]
 	return [types, multiplier]

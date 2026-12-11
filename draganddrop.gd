@@ -22,6 +22,12 @@ func _process(delta: float) -> void:
 			get_parent().amount -= 1
 			board.enter(get_parent())
 		elif get_parent().par:
+			var audio := AudioStreamPlayer.new()
+			audio.stream = load("res://sounds/remove.wav")
+			audio.bus = "SFX"
+			audio.finished.connect(audio.queue_free)
+			get_parent().par.add_child(audio)
+			audio.play()
 			get_parent().par.amount += 1
 			get_parent().queue_free()
 			Global.emit_signal("check")

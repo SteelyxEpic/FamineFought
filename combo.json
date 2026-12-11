@@ -1,0 +1,153 @@
+{
+  "Crazy Saltiness": {
+	"Requirements": {
+	  "Contains": {},
+	  "Top": {
+		"salty": 2
+	  }
+	},
+	"Increase": {
+	  "salty": 1.5
+	},
+	"Evo": {
+	  "name": "HYPER Salts",
+	  "Increase": {
+		"salty": 2.0,
+		"umami": 1.5
+	  }
+	}
+  },
+
+  "Flavourbomb": {
+	"Requirements": {
+	  "Contains": {
+		"umami": 3
+	  },
+	  "Top": {}
+	},
+	"Increase": {
+	  "umami": 1.5,
+	  "salty": 1.5
+	},
+	"Evo": {
+	  "name": "FlavourNUKE",
+	  "Increase": {
+		"umami": 2.0,
+		"salty": 2.0
+	  },
+	  "Effects": [
+        "IncreaseJustRightThreshold"
+	  ]
+	}
+  },
+
+  "Sweet Tooth": {
+	"Requirements": {
+	  "Contains": {
+		"sweet": 2
+	  },
+	  "Top": {}
+	},
+	"Increase": {
+	  "sweet": 1.5,
+	  "salty": 0.75
+	},
+	"Evo": {
+	  "name": "Sugar RUSH",
+	  "Increase": {
+		"sweet": 2.0,
+		"salty": 0
+	  }
+	}
+  },
+
+  "Meat Lover": {
+	"Requirements": {
+	  "Contains": {
+		"meaty": 2
+	  },
+	  "Top": {}
+	},
+	"Increase": {
+	  "salty": 1.25,
+	  "meaty": 1.25,
+	  "sweet": 0.8
+	},
+	"Evo": {
+	  "name": "Meat HERO",
+	  "Increase": {
+		"salty": 1.5,
+		"meaty": 1.5,
+		"sweet": 0
+	  }
+	}
+  },
+
+  "Cream Deluxe": {
+	"Requirements": {
+	  "Contains": {},
+	  "Top": {
+		"creamy": 2
+	  }
+	},
+	"Increase": {
+	  "creamy": 1.5,
+	  "sweet": 1.5
+	},
+	"Evo": {
+	  "name": "Cream FOREVER",
+	  "Increase": {
+		"creamy": 2.0,
+		"sweet": 2.0
+	  },
+	  "Effects": [
+        "IncreaseJustRightThreshold"
+	  ]
+	}
+  },
+
+  "Caffeine Overload": {
+	"Requirements": {
+	  "Contains": {
+		"caffeine": 2
+	  },
+	  "Top": {}
+	},
+	"Increase": {
+	  "caffeine": 1.25,
+	  "bitter": 1.25
+	},
+	"Evo": {
+	  "name": "Caffeine OVERDOSE",
+	  "Increase": {
+		"caffeine": 1.5,
+		"bitter": 1.5
+	  },
+	  "Effects": [
+        "RemoveMinThreshold"
+	  ]
+	}
+  },
+
+  "Plump Sourness": {
+	"Requirements": {
+	  "Contains": {},
+	  "Top": {
+		"sour": 2
+	  }
+	},
+	"Increase": {
+	  "sour": 1.25,
+	  "sweet": 0.75,
+	  "salty": 0.75
+	},
+	"Evo": {
+	  "name": "MANIA Sourness",
+	  "Increase": {
+		"sour": 1.5,
+		"sweet": 0.5,
+		"salty": 0.5
+	  }
+	}
+  }
+}

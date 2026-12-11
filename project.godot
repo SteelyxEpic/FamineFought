@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Faminefought"
-run/main_scene="uid://bajbfxutsmyjb"
+run/main_scene="uid://38irlxeq46p8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://cvt3ayp1oie8f"
 
 [autoload]
 

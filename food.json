@@ -1,6 +1,7 @@
-{"Onigiri":{"Image":"", "Desc":"", "value":30, "Types":{"sweet": 10}},
-"Noodle soup":{"Image":"", "Desc":"", "value":50, "Types":{"salty":3, "umami":7}},
-"Pizza slice":{"Image":"", "Desc":"", "value":75, "Types":{"salty": 5, "meaty": 5}},
-"Cake":{"Image":"", "Desc":"", "value":60, "Types":{"sweet":5, "creamy":5}},
-"Cake slice":{"Image":"", "Desc":"", "value":20, "Types":{"sweet":5, "creamy":5}},
-"Coffee":{"Image":"", "Desc":"", "value":25, "Types":{"sweet":2, "bitter":5, "caffeine": 3}}}
+{"Onigiri":{"Image":"res://images/onigiri.png", "Desc":"", "value":30, "Types":{"sweet": 10}},
+"Noodle soup":{"Image":"res://images/noodlesoup.png", "Desc":"", "value":50, "Types":{"salty":3, "umami":7}},
+"Pizza slice":{"Image":"res://images/pizza.png", "Desc":"", "value":75, "Types":{"salty": 5, "meaty": 5}},
+"Cake":{"Image":"res://images/cake.png", "Desc":"", "value":60, "Types":{"sweet":5, "creamy":6}},
+"Cake slice":{"Image":"res://images/cake slice.png", "Desc":"", "value":20, "Types":{"sweet":5, "creamy":6}},
+"Coffee":{"Image":"res://images/coffee.png", "Desc":"", "value":25, "Types":{"sweet":2, "bitter":5, "caffeine": 3}},
+"Hotdog":{"Image":"res://images/hotdog.png", "Desc":"", "value":30, "Types":{"salty":3, "meaty":5, "umami": 1}}}

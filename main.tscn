@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dyd7qllpdd6m2" path="res://images/noodlesoup.png" id="8_w48qg"]
 [ext_resource type="Texture2D" uid="uid://c3f5qm8spfkw3" path="res://images/pizza.png" id="9_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://bv3yl8tw5yreg" path="res://images/cake.png" id="9_vivmo"]
+[ext_resource type="AudioStream" uid="uid://c4bgaer7vtd0n" path="res://sounds/place.wav" id="10_82xsv"]
 [ext_resource type="Script" uid="uid://2217pnvnwy07" path="res://circle.gd" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://v6vk6wqsabp1" path="res://images/reset.png" id="13_vivmo"]
 [ext_resource type="Texture2D" uid="uid://b4a8a7f3g8iyf" path="res://images/chat.png" id="15_2cqfq"]
@@ -143,6 +144,10 @@ offset_bottom = 218.0
 [node name="HBoxContainer" type="HBoxContainer" parent="Board/CenterContainer3" unique_id=207443076]
 layout_mode = 2
 alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Board" unique_id=424247934]
+stream = ExtResource("10_82xsv")
+bus = &"SFX"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=81068111]
 offset_left = 65.0
@@ -272,6 +277,7 @@ offset_left = 896.0
 offset_top = 39.0
 offset_right = 1125.0
 offset_bottom = 576.0
+mouse_filter = 2
 
 [node name="Requirements1" type="RichTextLabel" parent="Requirements" unique_id=380822969]
 layout_mode = 2

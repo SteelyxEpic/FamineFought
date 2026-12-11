@@ -1,3 +1,20 @@
 [gd_scene format=3 uid="uid://38irlxeq46p8"]
 
+[ext_resource type="Script" uid="uid://b8hdk5rp8vd8l" path="res://start.gd" id="1_qn1rc"]
+
 [node name="Start" type="Node2D" unique_id=740529772]
+script = ExtResource("1_qn1rc")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1117088451]
+offset_left = 55.0
+offset_top = 4.0
+offset_right = 1122.0
+offset_bottom = 398.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=711520145]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 8

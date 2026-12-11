@@ -20,6 +20,9 @@ func _ready() -> void:
 	$reset.pressed.connect(func():
 		Global.emit_signal("reset")
 	)
+	Global.IncreaseJustRightThreshold.connect(func():
+		slices[0]["value"] *= 0.75
+		slices[2]["value"] *= 0.75)
 	Global.foodgiven.connect(check)
 	await get_tree().process_frame
 	new_customer()

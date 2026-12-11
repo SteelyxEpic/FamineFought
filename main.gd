@@ -38,6 +38,7 @@ func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 	Engine.time_scale = time_scale
 	await get_tree().create_timer(duration, true, false, true).timeout
 	Engine.time_scale = 1.0
+
 	
 func check(x):
 	for i in range(3):
@@ -46,6 +47,7 @@ func check(x):
 		if x - slices[0]["value"] > slices[1]["value"]:
 			custext.get_child(0).text = "Too much..."
 		else:
+			Global.money += 10 #temp
 			print ((x - slices[0]["value"]) / slices[1]["value"])
 			freeze_frame()
 			$flash.show()
@@ -65,6 +67,7 @@ func check(x):
 			audio.play()
 			custext.get_child(0).text = "Thanks!"
 	else:
+		Global.money += 10 #temp
 		custext.get_child(0).text = "Not enough..."
 	var tween = create_tween()
 	tween.tween_property(custext, "modulate:a", 0, 1.5)

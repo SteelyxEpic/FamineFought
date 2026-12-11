@@ -10,6 +10,24 @@ signal IncreaseJustRightThreshold
 
 var current = []
 var board
+var money: int = 0:
+	set(new_value):
+		if money < new_value:
+			var audio := AudioStreamPlayer.new()
+			audio.stream = load("res://sounds/kaching.wav")
+			audio.bus = "SFX"
+			audio.finished.connect(audio.queue_free)
+			add_child(audio)
+			audio.play()
+		else:
+			var audio := AudioStreamPlayer.new()
+			audio.stream = load("res://sounds/lose.wav")
+			audio.bus = "SFX"
+			audio.finished.connect(audio.queue_free)
+			add_child(audio)
+			audio.play()
+		money = new_value
+
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
 var Comboevo = ["Crazy Saltiness", "Flavourbomb", "Sweet Tooth", "Meat Lover", "Cream Deluxe"]
 

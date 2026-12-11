@@ -6,9 +6,11 @@ var offset: Vector2
 var ori: Vector2
 var inwindow = false
 var hovering = false
+var most := ["", 0]
 var fullness := 0.0
 
 func _ready() -> void:
+	
 	Global.check.connect(check)
 	Global.reset.connect(reset)
 	Global.hover.connect(func(e):
@@ -56,6 +58,7 @@ func enter(target:TextureButton):
 func check():
 	await get_tree().process_frame
 	fullness = 0.0
+	most.assign(["", 0])
 	var foods = []
 	
 	for i in $CenterContainer3/HBoxContainer.get_children():
@@ -69,15 +72,21 @@ func check():
 	for i in checking[0]:
 		$"../Requirements/combos".text += "\n" + i
 	var multi = checking[1]
+	var flavour = {}
 	for i in foods:
 		var total := 0.0
 		for x in $"..".requirements.keys():
 			total += $"..".requirements[x]
 		for x in i.keys():
+			var value = 0
 			if $"..".requirements.has(x):
-				fullness += (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
+				value = (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
 			else:
-				fullness += (i[x] * multi[x]) / total
+				value = (i[x] * multi[x]) / total
+			flavour[x] = flavour.get(x, 0) + value
+			fullness += value
+	print(flavour)
+		
 	var tween = create_tween()
 	tween.tween_method($"../Requirements/circle".override_data, 0.0, fullness, 0.5)
 

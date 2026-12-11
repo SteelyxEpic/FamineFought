@@ -11,6 +11,9 @@
 	},
 	"Evo": {
 	  "name": "HYPER Salts",
+	"Requirements":{
+		"most":"salty"
+	},
 	  "Increase": {
 		"salty": 2.0,
 		"umami": 1.5
@@ -31,6 +34,10 @@
 	},
 	"Evo": {
 	  "name": "FlavourNUKE",
+	"Requirements":{
+		"most":"umami",
+		"Threshold": 0.8
+	},
 	  "Increase": {
 		"umami": 2.0,
 		"salty": 2.0
@@ -54,6 +61,9 @@
 	},
 	"Evo": {
 	  "name": "Sugar RUSH",
+	"Requirements":{
+		"zero":["salty"]
+	},
 	  "Increase": {
 		"sweet": 2.0,
 		"salty": 0
@@ -75,6 +85,10 @@
 	},
 	"Evo": {
 	  "name": "Meat HERO",
+	"Requirements":{
+		"zero":["sweet"],
+		"Threshold": 0.5
+	},
 	  "Increase": {
 		"salty": 1.5,
 		"meaty": 1.5,
@@ -96,6 +110,10 @@
 	},
 	"Evo": {
 	  "name": "Cream FOREVER",
+	"Requirements":{
+		"most":"creamy",
+		"Threshold": 0.8
+	},
 	  "Increase": {
 		"creamy": 2.0,
 		"sweet": 2.0
@@ -119,6 +137,11 @@
 	},
 	"Evo": {
 	  "name": "Caffeine OVERDOSE",
+	"Requirements":{
+		"zero":[],
+		"most":"caffeine",
+		"Threshold": 0
+	},
 	  "Increase": {
 		"caffeine": 1.5,
 		"bitter": 1.5
@@ -143,6 +166,11 @@
 	},
 	"Evo": {
 	  "name": "MANIA Sourness",
+	"Requirements":{
+		"zero":["salty"],
+		"most":"sour",
+		"Threshold": 0.5
+	},
 	  "Increase": {
 		"sour": 1.5,
 		"sweet": 0.5,

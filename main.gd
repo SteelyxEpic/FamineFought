@@ -29,18 +29,27 @@ func check(x):
 		if x - slices[0]["value"] > slices[1]["value"]:
 			custext.get_child(0).text = "Too much..."
 		else:
+			print ((x - slices[0]["value"]) / slices[1]["value"])
 			custext.get_child(0).text = "Thanks!"
 	else:
 		custext.get_child(0).text = "Not enough..."
+	var tween = create_tween()
+	tween.tween_property(custext, "modulate:a", 0, 1.5)
+	tween.tween_callback(func():
+		custext.modulate.a = 1
+		custext.hide())
 	$Person/AnimationPlayer.play("leave")
 	await $Person/AnimationPlayer.animation_finished
 	new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
+	if $Bg/Windowleft/windowright.position.x != -520:
+		var tween = create_tween()
+		tween.tween_property($Bg/Windowleft/windowright, "position:x", -520, 1)
 	$Person/AnimationPlayer.play("enter")
 	await $Person/AnimationPlayer.animation_finished
 	personality = Global.personalities.pick_random()
-	$Personality.text = personality
+	$Requirements/Personality.text = personality
 	custext.show()
 	var type = Global.load_json("types.json")
 	requirements = {}
@@ -66,5 +75,5 @@ func new_customer():
 	{"label": "just right", "value": randf_range(50, 100), "color": Color("00ab6aff")},
 	{"label": "over", "value": randf_range(50, 100), "color": Color("fd4700ff")}
 ]
-	$text/circle.set_data(slices)
+	$Requirements/circle.set_data(slices)
 	Global.emit_signal("check")

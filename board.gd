@@ -61,9 +61,9 @@ func check():
 		foods.append(value)
 	var checking = checkfood(foods)
 	print(checking[0])
-	$"../combos".text = ""
+	$"../Requirements/combos".text = ""
 	for i in checking[0]:
-		$"../combos".text += "\n" + i
+		$"../Requirements/combos".text += "\n" + i
 	var multi = checking[1]
 	for i in foods:
 		var total := 0.0
@@ -75,7 +75,7 @@ func check():
 			else:
 				fullness += (i[x] * multi[x]) / total
 	var tween = create_tween()
-	tween.tween_method($"../text/circle".override_data, 0.0, fullness, 0.5)
+	tween.tween_method($"../Requirements/circle".override_data, 0.0, fullness, 0.5)
 
 func reset(full = true):
 	for i in $CenterContainer3/HBoxContainer.get_children():

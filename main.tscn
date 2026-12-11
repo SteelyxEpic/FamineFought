@@ -7,8 +7,11 @@
 [ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
 [ext_resource type="Texture2D" uid="uid://tw6816icwavr" path="res://images/window.png" id="4_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://dk468r043d8ls" path="res://images/window1.png" id="4_074og"]
+[ext_resource type="Texture2D" uid="uid://d3ote6xes87nl" path="res://images/window2.png" id="5_cegan"]
 [ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bit6p8u6nbeys" path="res://images/lights.png" id="6_cegan"]
 [ext_resource type="Texture2D" uid="uid://buynugujkclud" path="res://images/onigiri.png" id="7_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dyd7qllpdd6m2" path="res://images/noodlesoup.png" id="8_w48qg"]
 [ext_resource type="Texture2D" uid="uid://c3f5qm8spfkw3" path="res://images/pizza.png" id="9_2cqfq"]
@@ -94,6 +97,27 @@ offset_left = -657.81824
 offset_top = -441.9214
 offset_right = 604.9579
 offset_bottom = 238.2533
+
+[node name="Windowleft" type="TextureRect" parent="Bg" unique_id=994841383]
+offset_left = -1021.9676
+offset_top = -699.3886
+offset_right = 196.758
+offset_bottom = 265.1529
+scale = Vector2(1.1507859, 1.1426146)
+texture = ExtResource("4_074og")
+
+[node name="windowright" type="TextureRect" parent="Bg/Windowleft" unique_id=1941390044]
+layout_mode = 0
+offset_left = -7.392876
+offset_top = -10.206825
+offset_right = 1223.0798
+offset_bottom = 969.7058
+texture = ExtResource("5_cegan")
+
+[node name="Lights3" type="Sprite2D" parent="Bg" unique_id=680559958]
+position = Vector2(-44.05033, -1533.275)
+scale = Vector2(2.9366884, 3.8427947)
+texture = ExtResource("6_cegan")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1834419283]
 visible = false
@@ -224,10 +248,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="text" type="TextureRect" parent="." unique_id=876837234]
-offset_left = 492.0
-offset_top = -4.0
-offset_right = 935.0
-offset_bottom = 253.0
+visible = false
+offset_left = 479.0
+offset_top = -19.0
+offset_right = 922.0
+offset_bottom = 238.0
 texture = ExtResource("15_2cqfq")
 expand_mode = 1
 flip_h = true
@@ -241,12 +266,15 @@ offset_bottom = 179.0
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 30
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="text" unique_id=380822969]
-layout_mode = 0
-offset_left = 398.0
-offset_top = 27.0
-offset_right = 640.0
-offset_bottom = 91.0
+[node name="Requirements" type="VBoxContainer" parent="." unique_id=1914994648]
+custom_minimum_size = Vector2(64, 64)
+offset_left = 896.0
+offset_top = 39.0
+offset_right = 1125.0
+offset_bottom = 576.0
+
+[node name="Requirements1" type="RichTextLabel" parent="Requirements" unique_id=380822969]
+layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 40
@@ -255,30 +283,23 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="circle" type="Control" parent="text" unique_id=285220819]
-anchors_preset = 0
-offset_left = 439.0
-offset_top = 89.0
-offset_right = 589.0
-offset_bottom = 239.0
+[node name="circle" type="Control" parent="Requirements" unique_id=285220819]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
 script = ExtResource("11_efxa6")
 
-[node name="combos" type="RichTextLabel" parent="." unique_id=1195299756]
-offset_left = 909.0
-offset_top = 307.0
-offset_right = 1105.0
-offset_bottom = 456.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("5_lquwl")
-text = "dfdasfa"
-
-[node name="Personality" type="RichTextLabel" parent="." unique_id=1701760686]
-offset_left = 909.0
-offset_top = 263.0
-offset_right = 1105.0
-offset_bottom = 304.0
+[node name="Personality" type="RichTextLabel" parent="Requirements" unique_id=1701760686]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 text = "dfdasfa"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="combos" type="RichTextLabel" parent="Requirements" unique_id=1195299756]
+custom_minimum_size = Vector2(126, 200)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+text = "dfdasfa"

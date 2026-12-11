@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://1r1fkovnht7g" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://djwohgukcvqw0" path="res://item.tscn" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://30cc14oeamn6" path="res://images/person.png" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://66evc7ycg23b" path="res://images/kaseoh.png" id="2_82xsv"]
 [ext_resource type="Texture2D" uid="uid://cjn8epfacv7q2" path="res://images/bg.png" id="2_272bh"]
 [ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bx5j5ii3451nu" path="res://images/kaseoh2.png" id="3_getpj"]
 [ext_resource type="Texture2D" uid="uid://tw6816icwavr" path="res://images/window.png" id="4_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://dk468r043d8ls" path="res://images/window1.png" id="4_074og"]
 [ext_resource type="Texture2D" uid="uid://d3ote6xes87nl" path="res://images/window2.png" id="5_cegan"]
@@ -75,16 +76,73 @@ _data = {
 &"leave": SubResource("Animation_2cqfq")
 }
 
+[sub_resource type="Animation" id="Animation_ryguw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_82xsv")]
+}
+
+[sub_resource type="Animation" id="Animation_d13ii"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_82xsv"), ExtResource("3_getpj")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1u8w0"]
+_data = {
+&"RESET": SubResource("Animation_ryguw"),
+&"idle": SubResource("Animation_d13ii")
+}
+
 [node name="Main" type="Node2D" unique_id=1225713250]
 script = ExtResource("1_1bvp3")
 
+[node name="flash" type="ColorRect" parent="." unique_id=166822803]
+visible = false
+top_level = true
+offset_left = -17.0
+offset_top = -15.0
+offset_right = 1161.0
+offset_bottom = 657.0
+
 [node name="Person" type="Sprite2D" parent="." unique_id=1700455926]
 position = Vector2(1120, 284)
-scale = Vector2(0.16058595, 0.16922349)
-texture = ExtResource("2_4c57u")
+scale = Vector2(8.305772, 8.292306)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Person" unique_id=1204653206]
 libraries/ = SubResource("AnimationLibrary_ycdy4")
+
+[node name="TextureRect" type="TextureRect" parent="Person" unique_id=1285930845]
+offset_left = -26.246801
+offset_top = -11.818184
+offset_right = 30.460764
+offset_bottom = 44.740265
+texture = ExtResource("2_82xsv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Person" unique_id=1019170641]
+libraries/ = SubResource("AnimationLibrary_1u8w0")
+autoplay = &"idle"
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=1154408376]
 position = Vector2(608, 330)
@@ -306,6 +364,6 @@ vertical_alignment = 1
 [node name="combos" type="RichTextLabel" parent="Requirements" unique_id=1195299756]
 custom_minimum_size = Vector2(126, 200)
 layout_mode = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
-text = "dfdasfa"
+bbcode_enabled = true
+text = "dfdasfa[pulse freq=4.0 color=#ff0000]danger zone[/pulse]!"

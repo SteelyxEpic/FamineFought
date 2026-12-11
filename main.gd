@@ -8,11 +8,13 @@ var current
 	{"label": "just right", "value": 30.0, "color": Color("00ab6aff")},
 	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
 ]
+@export var slicesmod: Array[float] = [1, 1, 1]
 var requirements = {}
 var personality
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.board = $Board
 	$reset.mouse_entered.connect(func():
 		$reset.flip_h = true)
 	$reset.mouse_exited.connect(func():
@@ -20,19 +22,47 @@ func _ready() -> void:
 	$reset.pressed.connect(func():
 		Global.emit_signal("reset")
 	)
+	var food = Global.load_json("food.json")
+	for i in range(len( Global.current)):
+		$CenterContainer/VBoxContainer.get_child(i).texture_normal = load(food[Global.current[i]]["Image"])
+		$CenterContainer/VBoxContainer.get_child(i).food = Global.current[i]
 	Global.IncreaseJustRightThreshold.connect(func():
-		slices[0]["value"] *= 0.75
-		slices[2]["value"] *= 0.75)
+		slicesmod[0] *= 0.75
+		slicesmod[1] *= 1.5
+		slicesmod[2] *= 0.75)
 	Global.foodgiven.connect(check)
 	await get_tree().process_frame
 	new_customer()
 
+func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
+	Engine.time_scale = time_scale
+	await get_tree().create_timer(duration, true, false, true).timeout
+	Engine.time_scale = 1.0
+	
 func check(x):
+	for i in range(3):
+		slices[i]["value"] *= slicesmod[i]
 	if x > slices[0]["value"]:
 		if x - slices[0]["value"] > slices[1]["value"]:
 			custext.get_child(0).text = "Too much..."
 		else:
 			print ((x - slices[0]["value"]) / slices[1]["value"])
+			freeze_frame()
+			$flash.show()
+			var tweens = create_tween()
+			tweens.set_ignore_time_scale(true)
+			tweens.tween_property($flash, "modulate:a", 0, 0.3
+			)
+			tweens.tween_callback(func():
+				$flash.hide()
+				$flash.modulate.a = 1
+				)
+			var audio := AudioStreamPlayer.new()
+			audio.stream = load("res://sounds/new.wav")
+			audio.bus = "SFX"
+			audio.finished.connect(audio.queue_free)
+			add_child(audio)
+			audio.play()
 			custext.get_child(0).text = "Thanks!"
 	else:
 		custext.get_child(0).text = "Not enough..."
@@ -43,6 +73,7 @@ func check(x):
 		custext.hide())
 	$Person/AnimationPlayer.play("leave")
 	await $Person/AnimationPlayer.animation_finished
+	slicesmod = [1, 1, 1]
 	new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():

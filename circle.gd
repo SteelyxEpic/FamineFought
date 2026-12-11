@@ -11,7 +11,8 @@ func set_data(new_slices: Array[Dictionary]) -> void:
 func override_data(data: float) -> void:
 	var temp: float = data
 	displayslices.assign($"../..".slices.duplicate(true))
-	
+	for i in range(3):
+		displayslices[i]["value"] *= $"../..".slicesmod[i]
 	for i in displayslices:
 		if temp <= 0.0:
 			

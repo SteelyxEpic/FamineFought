@@ -18,6 +18,7 @@ func fit_to_size() -> void:
 func _process(delta: float) -> void:
 	global_position = get_global_mouse_position()
 	if Input.is_action_just_released("mouse1hold"):
+		Global.emit_signal("hover", false)
 		if board:
 			get_parent().amount -= 1
 			board.enter(get_parent())

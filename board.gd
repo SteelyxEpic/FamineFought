@@ -5,11 +5,14 @@ const ITEM = preload("uid://djwohgukcvqw0")
 var offset: Vector2
 var ori: Vector2
 var inwindow = false
+var hovering = false
 var fullness := 0.0
 
 func _ready() -> void:
 	Global.check.connect(check)
 	Global.reset.connect(reset)
+	Global.hover.connect(func(e):
+		hovering = e)
 	ori = global_position
 	mouse_entered.connect(func(): 
 		mousein = true
@@ -20,7 +23,7 @@ func _ready() -> void:
 		if $"..".current:
 			$"..".current.board = null)
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("mouse1hold") and mousein:
+	if Input.is_action_just_pressed("mouse1hold") and mousein and not hovering:
 		mouse_filter = MOUSE_FILTER_IGNORE
 		modulate.a = 0.5
 		offset = global_position - get_global_mouse_position()
@@ -62,7 +65,7 @@ func check():
 		foods.append(value)
 	var checking = checkfood(foods)
 	print(checking[0])
-	$"../Requirements/combos".text = ""
+	$"../Requirements/combos".text = "[color=#ffffff]"
 	for i in checking[0]:
 		$"../Requirements/combos".text += "\n" + i
 	var multi = checking[1]
@@ -79,6 +82,7 @@ func check():
 	tween.tween_method($"../Requirements/circle".override_data, 0.0, fullness, 0.5)
 
 func reset(full = true):
+	
 	for i in $CenterContainer3/HBoxContainer.get_children():
 		i.queue_free()
 		if full:
@@ -91,8 +95,10 @@ func reset(full = true):
 		add_child(audio)
 		audio.play()
 	Global.emit_signal("check")
+	
 
 func checkfood(foods:Array):
+	$"..".slicesmod.assign([1.0, 1.0, 1.0])
 	var types = []
 	var multiplier = {}
 	var count = {}
@@ -132,11 +138,11 @@ func checkfood(foods:Array):
 				break
 		if allowcombo:
 			if Global.Comboevo.has(i):
-				types.append(combo[i]["Evo"]["name"])
+				types.append("[font_size=28][pulse freq=3.0 color=#ff0000]" + combo[i]["Evo"]["name"] + "[/pulse][/font_size]")
 				for combomult in combo[i]["Evo"]["Increase"].keys():
 					multiplier[combomult] *= combo[i]["Evo"]["Increase"][combomult]
 				for effect in combo[i]["Evo"].get("Effects", []):
-					Global.emit_signal("IncreaseJustRightThreshold")
+					Global.emit_signal(effect)
 						
 			else:
 				types.append(i)

@@ -2,10 +2,14 @@ extends Node
 
 signal check
 signal reset
+signal hover(ishovering:bool)
 signal foodgiven(fullness:float)
 
 # modifiers
 signal IncreaseJustRightThreshold
+
+var current = []
+var board
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
 var Comboevo = ["Crazy Saltiness", "Flavourbomb", "Sweet Tooth", "Meat Lover", "Cream Deluxe"]
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bq4vp7gejvfgw"]
+
+[node name="Value" type="HBoxContainer" unique_id=293326193]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=237397423]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Umani"
+fit_content = true
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=89050318]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 50.0
+show_percentage = false

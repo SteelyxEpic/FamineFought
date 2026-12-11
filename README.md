@@ -22,12 +22,20 @@ Each customers can have different personalities and you would need to cater to e
 ## Evolutions
 Now time to crank that up to 11 with each personalities evolving as the run continues!
 This will happen after successfully feeding the personalities a certain number of times!~
-Evolved personalities will not be combined with other personalities
+Evolved personalities will not be combined with other personalities, there are 2 types of evolutions, the first are the cranked to 11 personaties where satisfying them would grant increase time for the run and the boss fight and the safe bet evolutions which only increases the time for the run and for a lesser amount
 
 - Picky -> The One: Will only eat 1 dish
+OR
+The Two: Lower tresholds but only accepts 2 foods of the same variety
 - Food lover -> Black Hole Comsumer: The longer you take to prepare, the hungrier they get
+OR
+The Conserved one: The longer you take to prepare, the less hungrier they get
 - Critics -> The Comsumed One: will change requirements every so often so better prepare it fast
+OR
+The Lenient One: Has a bigger just right treshold but only accepts 3 foods, no more no less, will not leave until then
 - Rich -> Richest: Pays more, needs more. Will only accept it if you prepare it within a set time
+OR
+CEO of Boilled Water: Pays more and has a smaller treshold however it will take 5 seconds from the clock and during the boss fight after serving
 
 Guess what? Generic combos evolve too!
 - HYPER Salts: if 2 or 3 foods have their salty value as the most prominent then the saltiness is increased by another 2x and unami 1.5x

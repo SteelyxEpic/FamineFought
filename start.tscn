@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://38irlxeq46p8"]
 
 [ext_resource type="Script" uid="uid://b8hdk5rp8vd8l" path="res://start.gd" id="1_qn1rc"]
+[ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="2_qn1rc"]
 
 [node name="Start" type="Node2D" unique_id=740529772]
 script = ExtResource("1_qn1rc")
@@ -9,7 +10,7 @@ script = ExtResource("1_qn1rc")
 offset_left = 55.0
 offset_top = 4.0
 offset_right = 1122.0
-offset_bottom = 398.0
+offset_bottom = 252.0
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=711520145]
 layout_mode = 2
@@ -18,3 +19,85 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 columns = 8
+
+[node name="Current" type="HBoxContainer" parent="." unique_id=877754587]
+offset_left = 181.0
+offset_top = 439.0
+offset_right = 1020.0
+offset_bottom = 623.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Current" unique_id=1649179038]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_qn1rc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton2" type="TextureButton" parent="Current" unique_id=414525185]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_qn1rc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton3" type="TextureButton" parent="Current" unique_id=1072333798]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_qn1rc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureButton4" type="TextureButton" parent="Current" unique_id=810013509]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_qn1rc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="details" type="Node2D" parent="." unique_id=605478481]
+
+[node name="TextureRect" type="TextureRect" parent="details" unique_id=1979267546]
+offset_left = 47.0
+offset_top = 292.0
+offset_right = 218.0
+offset_bottom = 457.0
+texture = ExtResource("2_qn1rc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="title" type="RichTextLabel" parent="details" unique_id=1593230639]
+offset_left = 235.0
+offset_top = 298.0
+offset_right = 800.0
+offset_bottom = 351.0
+theme_override_font_sizes/normal_font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="desc" type="RichTextLabel" parent="details" unique_id=1325213222]
+offset_left = 227.0
+offset_top = 353.0
+offset_right = 801.0
+offset_bottom = 449.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="details" unique_id=1943786391]
+offset_left = 817.0
+offset_top = 280.0
+offset_right = 1140.0
+offset_bottom = 460.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="details/ScrollContainer" unique_id=978027437]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="start" type="TextureButton" parent="." unique_id=1939607280]
+offset_left = 1028.0
+offset_top = 573.0
+offset_right = 1133.0
+offset_bottom = 626.0
+texture_normal = ExtResource("2_qn1rc")
+ignore_texture_size = true
+stretch_mode = 0

@@ -4,4 +4,62 @@
 "Cake":{"Image":"res://images/cake.png", "Desc":"", "value":60, "Types":{"sweet":5, "creamy":6}},
 "Cake slice":{"Image":"res://images/cake slice.png", "Desc":"", "value":20, "Types":{"sweet":5, "creamy":6}},
 "Coffee":{"Image":"res://images/coffee.png", "Desc":"", "value":25, "Types":{"sweet":2, "bitter":5, "caffeine": 3}},
-"Hotdog":{"Image":"res://images/hotdog.png", "Desc":"", "value":30, "Types":{"salty":3, "meaty":5, "umami": 1}}}
+"Hotdog":{"Image":"res://images/hotdog.png", "Desc":"", "value":30, "Types":{"salty":3, "meaty":5, "umami": 1}},
+"Bread": {
+	"Image": "res://images/bread.png",
+	"Desc": "",
+	"value": 15,
+	"Types": {
+	  "sweet": 1
+	}
+  },
+
+  "Corn": {
+	"Image": "res://images/corn.png",
+	"Desc": "",
+	"value": 20,
+	"Types": {
+	  "sweet": 2,
+	  "umami": 1
+	}
+  },
+
+  "Egg": {
+	"Image": "res://images/egg.png",
+	"Desc": "",
+	"value": 20,
+	"Types": {
+	  "creamy": 3,
+	  "umami": 2
+	}
+  },
+
+  "Honey": {
+	"Image": "res://images/honey.png",
+	"Desc": "",
+	"value": 15,
+	"Types": {
+	  "sweet": 8
+	}
+  },
+
+  "Energy drink": {
+	"Image": "res://images/soda.png",
+	"Desc": "",
+	"value": 20,
+	"Types": {
+	  "sweet": 6,
+	  "bitter": 1,
+	  "caffeine": 2
+	}
+  },
+
+  "Rice": {
+	"Image": "res://images/rice.png",
+	"Desc": "",
+	"value": 25,
+	"Types": {
+	  "umami": 2
+	}
+  }
+}

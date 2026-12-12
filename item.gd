@@ -21,15 +21,23 @@ func _ready() -> void:
 			$"../../../CanvasGroup/hover".hide())
 	if !par:
 		main = $"../../.."
+		
+	
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT and not par:
+			Global.emit_signal("eat", food)
+			accept_event() 
 
 
 func pressing():
-	var instance = DRAGANDDROP.instantiate()
-	Global.emit_signal("hover", true)
-	Global.playsound("select.wav")
-	main.current = instance
-	instance.texture = texture_normal
-	add_child(instance)
-	if par:
-		instance.board = Global.board
-		self_modulate.a = 0
+	if amount > 0:
+		var instance = DRAGANDDROP.instantiate()
+		Global.emit_signal("hover", true)
+		Global.playsound("select.wav")
+		main.current = instance
+		instance.texture = texture_normal
+		add_child(instance)
+		if par:
+			instance.board = Global.board
+			self_modulate.a = 0

@@ -11,6 +11,11 @@ There's a combo for every single food that would buff one of their traits but be
 - Caffiene overload: if 2 or 3 foods are caffiene then caffiene and bitterness are increased by 1.25x
 - Plump sourness: If 2 or 3 foods have sour as their most prominent then sour increased by 1.25x and both sweet and salty decreased by 0.75x
 
+And here are some more specialized combos:
+
+- a fair breakfast: If your foods has caffiene, sweet and meaty then caffiene increased by 2 and both sweet and meaty increased by 1.5
+- a lite snack: If your foods has meaty, salty and umani then meaty and umani increased by 2 and salty increases by 1.5 while decreases sweetness by 0.5
+
 ## Personalities
 Each customers can have different personalities and you would need to cater to each one
 
@@ -45,6 +50,7 @@ Guess what? Generic combos evolve too!
 - Cream FOREVER: if 2 or 3 foods have creamy as their most prominent then creamy and sweetness increased by 2x and increases the just right threshold if the customer wants creamy
 - Caffiene OVERDOSE: if 2 or 3 foods are caffiene then caffiene and bitterness are increased by 1.5x and completely REMOVES the minimum threshold but decreases the just right threshold
 - MANIA sourness: If 2 or 3 foods have sour as their most prominent then sour increased by 1.5x and both sweet and salty decreased by 0.5x
-
+- the PERFECT breakfast: If your foods has caffiene, sweet and meaty then caffiene, sweet and meaty increased by 2 and everything else are completely REMOVED
+- the PERFECT snack: If your foods has meaty, salty and umani then meaty and umani increased by 3 and salty increases by 2 while sweetness is completely REMOVED
 
 Boss Battle Music by Kaden_Cook

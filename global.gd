@@ -5,6 +5,7 @@ signal reset
 signal hover(ishovering:bool)
 signal foodgiven(fullness:float)
 signal starttime(time:float)
+signal eat(item:String)
 
 signal transition
 

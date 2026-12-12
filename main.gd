@@ -1,5 +1,6 @@
 extends Node2D
 
+const VALUE = preload("uid://bq4vp7gejvfgw")
 var current
 @onready var custext: TextureRect = $text
 @onready var person: Sprite2D = $Person
@@ -13,6 +14,8 @@ var current
 var cusserved = 0
 var requirements = {}
 var personality
+var eaten: String
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,6 +39,11 @@ func _ready() -> void:
 		slicesmod[1] *= 1.5
 		slicesmod[2] *= 0.75)
 	Global.foodgiven.connect(check)
+	Global.eat.connect(func(x):
+		if eaten.is_empty():
+			Global.playsound("eat.mp3")
+			eat(x)
+			Global.emit_signal("check"))
 	await Global.transition
 	var audio = Global.playsound("daystart.mp3")
 	await audio.finished
@@ -44,7 +52,19 @@ func _ready() -> void:
 		tween.tween_property($bg/Windowleft/windowright, "position:x", -180, 1)
 	new_customer()
 	Global.emit_signal("starttime", 120)
-
+func eat(item:String) -> float:
+	var foods = Global.load_json("food.json")
+	var total := 0.0
+	for i in requirements.values():
+		total += i
+	var increase := 1.0
+	for i in requirements:
+		if foods[item]["Types"].get(i, 0) > 0:
+			increase += float(requirements[i])/total
+	print(slicesmod)
+	eaten = item
+	return increase
+		
 func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 	Engine.time_scale = time_scale
 	await get_tree().create_timer(duration, true, false, true).timeout
@@ -56,88 +76,138 @@ func movekaseoh():
 	tween.finished.connect(movekaseoh)
 	
 func check(x):
-	$Requirements.hide()
-	$bg/data.hide()
-	for i in range(3):
-		slices[i]["value"] *= slicesmod[i]
-	if x > slices[0]["value"]:
-		if x - slices[0]["value"] > slices[1]["value"]:
-			custext.get_child(0).text = "Too much..."
-			Global.playsound("bleh.wav")
+	
+	if not $Kaseoh.visible:
+		$Requirements.hide()
+		$bg/data.hide()
+		for i in range(3):
+			slices[i]["value"] *= slicesmod[i]
+		if x > slices[0]["value"]:
+			if x - slices[0]["value"] > slices[1]["value"]:
+				custext.get_child(0).text = "Too much..."
+				Global.playsound("bleh.wav")
+			else:
+				Global.money += 10 #temp
+				var treshold = (x - slices[0]["value"]) / slices[1]["value"]
+				freeze_frame()
+				$flash.show()
+				var tweens = create_tween()
+				tweens.set_ignore_time_scale(true)
+				tweens.tween_property($flash, "modulate:a", 0, 0.3
+				)
+				tweens.tween_callback(func():
+					$flash.hide()
+					$flash.modulate.a = 1
+					)
+				Global.playsound("new.wav")
+				Global.playsound("mmmm.wav")
+				var combo = Global.load_json("combo.json")
+				for i in Global.currentcombos:
+					var evolve = true
+					for y in combo[i]["Evo"]["Requirements"].get("zero", []):
+						if Global.board.flavour.has(y):
+							evolve = false
+							break
+					if combo[i]["Evo"]["Requirements"].get("most", false):
+						if combo[i]["Evo"]["Requirements"]["most"] != Global.board.most:
+							evolve = false
+					var Threshold = combo[i]["Evo"]["Requirements"].get("Threshold", 0)
+					if (treshold < Threshold and Threshold > 0) or (treshold > Threshold and Threshold < 0):
+						evolve = false
+					if evolve:
+						Global.playsound("tada.wav")
+						var data = Global.load_json()
+						data.append(i)
+						print(data)
+						Global.save_json(data)
+						Global.Comboevo.append(i)
+				custext.get_child(0).text = "Thanks!"
 		else:
 			Global.money += 10 #temp
-			var treshold = (x - slices[0]["value"]) / slices[1]["value"]
-			freeze_frame()
-			$flash.show()
+			custext.get_child(0).text = "Not enough..."
+			Global.playsound("eh.mp3")
+		var tween = create_tween()
+		tween.tween_property(custext, "modulate:a", 0, 1.5)
+		tween.tween_callback(func():
+			custext.modulate.a = 1
+			custext.hide())
+		$Person/AnimationPlayer.play("leave")
+		await $Person/AnimationPlayer.animation_finished
+		slicesmod = [1, 1, 1]
+		cusserved += 1
+		if cusserved == 10:
+			$Person.hide()
+			$Board.hide()
+			$CenterContainer.hide()
+			$reset.hide()
+			$TextureProgressBar.hide()
+			$cutscene.show()
+			$AudioStreamPlayer2D.stop()
+			
 			var tweens = create_tween()
-			tweens.set_ignore_time_scale(true)
-			tweens.tween_property($flash, "modulate:a", 0, 0.3
-			)
-			tweens.tween_callback(func():
-				$flash.hide()
-				$flash.modulate.a = 1
-				)
-			Global.playsound("new.wav")
-			Global.playsound("mmmm.wav")
-			var combo = Global.load_json("combo.json")
-			for i in Global.currentcombos:
-				var evolve = true
-				for y in combo[i]["Evo"]["Requirements"].get("zero", []):
-					if Global.board.flavour.has(y):
-						evolve = false
-						break
-				if combo[i]["Evo"]["Requirements"].get("most", false):
-					if combo[i]["Evo"]["Requirements"]["most"] != Global.board.most:
-						evolve = false
-				var Threshold = combo[i]["Evo"]["Requirements"].get("Threshold", 0)
-				if (treshold < Threshold and Threshold > 0) or (treshold > Threshold and Threshold < 0):
-					evolve = false
-				if evolve:
-					Global.playsound("tada.wav")
-					var data = Global.load_json()
-					data.append(i)
-					print(data)
-					Global.save_json(data)
-					Global.Comboevo.append(i)
-			custext.get_child(0).text = "Thanks!"
+			$cutscene.modulate.a = 0
+			tweens.tween_property($cutscene, "modulate:a", 1, 1)
+			await tweens.finished
+			tweens = create_tween()
+			tweens.tween_property($bg, "position:y", 750, 3)
+			await tweens.finished
+			$bg.hide()
+			tweens = create_tween()
+			$Kaseoh.show()
+			tweens.tween_property($Kaseoh, "position:y", 55, 3.78)
+			await Global.playsound("kaseohappear.mp3").finished
+			await get_tree().create_timer(0.5).timeout
+			await Global.playsound("ready.mp3").finished
+			await get_tree().create_timer(0.5).timeout
+			Global.emit_signal("starttime", 120)
+			movekaseoh()
+			$AudioStreamPlayer2D.stream = preload("uid://b072tca6hoy73")
+			$cutscene.hide()
+			$AudioStreamPlayer2D.play()
+			$Requirements.show()
+			$Board.show()
+			$reset.show()
+			$TextureProgressBar.show()
+			$CenterContainer.show()
+			$Requirements/Personality.text = "EVERYTHING"
+			$Requirements/circle.hide()
+		else:
+			new_customer()
 	else:
-		Global.money += 10 #temp
-		custext.get_child(0).text = "Not enough..."
-		Global.playsound("eh.mp3")
-	var tween = create_tween()
-	tween.tween_property(custext, "modulate:a", 0, 1.5)
-	tween.tween_callback(func():
-		custext.modulate.a = 1
-		custext.hide())
-	$Person/AnimationPlayer.play("leave")
-	await $Person/AnimationPlayer.animation_finished
-	slicesmod = [1, 1, 1]
-	cusserved += 1
-	if cusserved == 10:
-		$Person.hide()
-		$AudioStreamPlayer2D.stop()
-		var tweens = create_tween()
-		tweens.tween_property($bg, "position:y", 750, 3)
-		await tweens.finished
-		$bg.hide()
-		tweens = create_tween()
-		$Kaseoh.show()
-		tweens.tween_property($Kaseoh, "position:y", 55, 3.78)
-		await Global.playsound("kaseohappear.mp3").finished
-		await get_tree().create_timer(0.5).timeout
-		await Global.playsound("ready.mp3").finished
-		await get_tree().create_timer(0.5).timeout
-		Global.emit_signal("starttime", 120)
-		movekaseoh()
-		$AudioStreamPlayer2D.stream = preload("uid://b072tca6hoy73")
-		$AudioStreamPlayer2D.play()
-		$Requirements.show()
-		$Requirements/Personality.text = "EVERYTHING"
-		$Requirements/circle.hide()
-	else:
-		new_customer()
+		kaseoh(x)
+
+func kaseoh(_x):
+	Global.playsound("kaseohmore.mp3")
+	freeze_frame()
+	$flash.show()
+	var tweens = create_tween()
+	tweens.set_ignore_time_scale(true)
+	tweens.tween_property($flash, "modulate:a", 0, 0.3
+	)
+	tweens.tween_callback(func():
+		$flash.hide()
+		$flash.modulate.a = 1
+		)
+	for i in Global.flavours:
+		var found = false
+		for y in $flavourskaseoh/VBoxContainer.get_children():
+			if y.get_child(0).text == i:
+				y.get_child(1).value += Global.flavours[i]
+				found = true
+				if y.get_child(1).value == 500:
+					Global.switchscene("res://start.tscn")
+				break
+		if not found:
+			var value = VALUE.instantiate()
+			value.get_child(0).text = i
+			value.get_child(1).max_value = 500
+			value.get_child(1).value += Global.flavours[i]
+			$flavourskaseoh/VBoxContainer.add_child(value)
+		
+		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
+	eaten = ""
 	var anim = $Person/AnimationPlayer2.get_animation("idle")
 	var track_idx = anim.find_track("TextureRect:texture", Animation.TYPE_VALUE)
 	@warning_ignore("integer_division")
@@ -155,8 +225,10 @@ func new_customer():
 	
 	var type = Global.load_json("types.json")
 	requirements = {}
-	for i in range(0, randi_range(1, 4)):
-		requirements[type.pick_random()] = randi_range(1, 10)
+	var requireamount = randi_range(1, 4)
+	var requirevalue = random_array(30, requireamount)
+	for i in range(0, requireamount):
+		requirements[type.pick_random()] = requirevalue[i]
 	var temptext = ""
 	var keys := requirements.keys()
 	keys.sort_custom(func(a, b): return requirements[a] < requirements[b])
@@ -181,3 +253,16 @@ func new_customer():
 	$Requirements.show()
 	$bg/data.show()
 	Global.emit_signal("check")
+func random_array(total: int, count: int):
+	var result = []
+	if count <= 0:
+		return result
+	if count == 1:
+		return [total]
+	var splits: Array[int] = [0, total]
+	for i in range(count - 1):
+		splits.append(randi_range(0, total))
+	splits.sort()
+	for i in range(count):
+		result.append(splits[i + 1] - splits[i])
+	return result

@@ -38,8 +38,13 @@ func _process(_delta: float) -> void:
 		mouse_filter = MOUSE_FILTER_PASS
 		modulate.a = 1
 		var rect: Rect2 = $"../bg/window".get_global_rect()
+		var ranged = 100
+		if $"../Kaseoh".visible:
+			rect = $"../Kaseoh".get_global_rect()
+			ranged = 200
 		print(get_global_rect().get_center().distance_to(rect.get_center()))
-		if get_global_rect().get_center().distance_to(rect.get_center()) < 100:
+		
+		if get_global_rect().get_center().distance_to(rect.get_center()) < ranged:
 			Global.emit_signal("foodgiven", fullness)
 			reset(false)
 		global_position = ori
@@ -80,18 +85,26 @@ func check():
 	$"../Requirements/combos".text += "[/color]"
 	var multi = checking[1]
 	flavour = {}
-	for i in foods:
-		var total := 0.0
-		for x in $"..".requirements.keys():
-			total += $"..".requirements[x]
-		for x in i.keys():
-			var value = 0
-			if $"..".requirements.has(x):
-				value = (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
-			else:
-				value = (i[x] * multi[x]) / total
-			flavour[x] = flavour.get(x, 0) + value
-			fullness += value
+	if not $"../Kaseoh".visible:
+		for i in foods:
+			var total := 0.0
+			for x in $"..".requirements.keys():
+				total += $"..".requirements[x]
+			for x in i.keys():
+				var value = 0
+				if $"..".requirements.has(x):
+					value = (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
+				else:
+					value = (i[x] * multi[x])
+				flavour[x] = flavour.get(x, 0) + value
+				fullness += value
+	else:
+		for i in foods:
+			for x in i.keys():
+				var value = 0
+				value = i[x] * multi[x]
+				flavour[x] = flavour.get(x, 0) + value
+				fullness += value
 	most = Global.highestvalue(flavour)["key"]
 	var tween = create_tween()
 	tween.tween_method($"../Requirements/circle".override_data, 0.0, fullness, 0.5)
@@ -109,6 +122,8 @@ func reset(full = true):
 
 func checkfood(foods:Array):
 	$"..".slicesmod.assign([1.0, 1.0, 1.0])
+	if $"..".eaten:
+		$"..".slicesmod.assign([1.0, 1.0 * $"..".eat($"..".eaten), 1.0])
 	var types = []
 	var multiplier = {}
 	var count = {}

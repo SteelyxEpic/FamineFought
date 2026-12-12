@@ -452,6 +452,17 @@ theme_override_fonts/normal_font = ExtResource("5_lquwl")
 bbcode_enabled = true
 text = "[color=#000000]dfdasfa[pulse freq=4.0][color=#ff0000]danger zone[/color][/pulse]![/color]"
 
+[node name="flavourskaseoh" type="ScrollContainer" parent="." unique_id=252878719]
+offset_left = 864.0
+offset_top = 335.0
+offset_right = 1140.0
+offset_bottom = 461.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="flavourskaseoh" unique_id=97388114]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1366761922]
 stream = ExtResource("22_ryguw")
 autoplay = true
@@ -475,3 +486,20 @@ script = ExtResource("26_xuqvo")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TextureProgressBar" unique_id=1969524145]
 stream = ExtResource("27_qsp4k")
 bus = &"SFX"
+
+[node name="cutscene" type="Node2D" parent="." unique_id=1818794506]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="cutscene" unique_id=1810826483]
+offset_left = -42.0
+offset_top = -37.0
+offset_right = 1207.0
+offset_bottom = 91.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="cutscene" unique_id=1079317974]
+offset_left = -48.0
+offset_top = 538.0
+offset_right = 1201.0
+offset_bottom = 666.0
+color = Color(0, 0, 0, 1)

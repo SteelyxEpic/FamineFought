@@ -14,6 +14,7 @@ func _ready() -> void:
 func starttime(time:float):
 	maxtime = time
 	current = time
+	value = 200
 	for connection in $AudioStreamPlayer2D.finished.get_connections():
 		$AudioStreamPlayer2D.finished.disconnect(connection.callable)
 	$AudioStreamPlayer2D.stream = TICK

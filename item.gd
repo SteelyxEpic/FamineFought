@@ -31,7 +31,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func pressing():
-	if amount > 0:
+	if amount > 0 or par:
 		var instance = DRAGANDDROP.instantiate()
 		Global.emit_signal("hover", true)
 		Global.playsound("select.wav")

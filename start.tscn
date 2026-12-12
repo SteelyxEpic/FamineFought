@@ -237,3 +237,12 @@ theme_override_font_sizes/normal_font_size = 60
 text = "Evolution toggle"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="next" type="TextureButton" parent="Evo" unique_id=1758435927]
+offset_left = 1026.0
+offset_top = 559.0
+offset_right = 1138.0
+offset_bottom = 636.0
+texture_normal = ExtResource("5_g38d0")
+ignore_texture_size = true
+stretch_mode = 5

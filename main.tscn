@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://uhwp7wde5js5" path="res://images/Screenshot 2026-12-12 131046.png" id="25_a6jrf"]
 [ext_resource type="Script" uid="uid://cx703lk3x36d3" path="res://timer.gd" id="26_xuqvo"]
 [ext_resource type="AudioStream" uid="uid://navxwbdmb0t2" path="res://sounds/ticktock.mp3" id="27_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://dp36qexqhlu8j" path="res://images/exit.png" id="28_xuqvo"]
 
 [sub_resource type="Animation" id="Animation_efxa6"]
 length = 0.001
@@ -504,3 +505,12 @@ offset_top = 538.0
 offset_right = 1201.0
 offset_bottom = 666.0
 color = Color(0, 0, 0, 1)
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=699082284]
+offset_left = 930.0
+offset_top = 561.0
+offset_right = 1144.0
+offset_bottom = 647.0
+texture_normal = ExtResource("28_xuqvo")
+ignore_texture_size = true
+stretch_mode = 5

@@ -20,7 +20,6 @@ func _ready() -> void:
 		get_viewport().gui_disable_input = false
 		hide()
 		$"../Evo".show()
-		Global.switchscene("res://main.tscn")
 		
 )
 	

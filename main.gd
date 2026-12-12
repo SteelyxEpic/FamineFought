@@ -19,7 +19,8 @@ var eaten: String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	$TextureButton.pressed.connect(func():
+		Global.switchscene("res://start.tscn"))
 	Global.board = $Board
 	$reset.mouse_entered.connect(func():
 		$reset.flip_h = true)
@@ -61,7 +62,6 @@ func eat(item:String) -> float:
 	for i in requirements:
 		if foods[item]["Types"].get(i, 0) > 0:
 			increase += float(requirements[i])/total
-	print(slicesmod)
 	eaten = item
 	return increase
 		
@@ -115,12 +115,13 @@ func check(x):
 					if (treshold < Threshold and Threshold > 0) or (treshold > Threshold and Threshold < 0):
 						evolve = false
 					if evolve:
-						Global.playsound("tada.wav")
 						var data = Global.load_json()
-						data.append(i)
-						print(data)
-						Global.save_json(data)
-						Global.Comboevo.append(i)
+						if not data.has(i):
+							Global.playsound("tada.wav")
+							data.append(i)
+							print(data)
+							Global.save_json(data)
+							Global.Comboevo.append(i)
 				custext.get_child(0).text = "Thanks!"
 		else:
 			Global.money += 10 #temp

@@ -9,12 +9,13 @@ var current
 	{"label": "over", "value": 25.0, "color": Color("fd4700ff")},
 ]
 @export var slicesmod: Array[float] = [1, 1, 1]
+@onready var customers = [preload("uid://ctdnwdxm6gcxd"), preload("uid://cq0ujmpb562hx"), preload("uid://cvxah4nccycq2"), preload("uid://ck10201tdahqj")]
 var requirements = {}
 var personality
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	await Global.transition
+	
 	Global.board = $Board
 	$reset.mouse_entered.connect(func():
 		$reset.flip_h = true)
@@ -34,14 +35,14 @@ func _ready() -> void:
 		slicesmod[1] *= 1.5
 		slicesmod[2] *= 0.75)
 	Global.foodgiven.connect(check)
-	await get_tree().process_frame
+	await Global.transition
 	var audio = Global.playsound("daystart.mp3")
 	await audio.finished
 	if $bg/Windowleft/windowright.position.x != -180:
 		var tween = create_tween()
 		tween.tween_property($bg/Windowleft/windowright, "position:x", -180, 1)
-	
 	new_customer()
+	Global.emit_signal("starttime", 120)
 
 func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 	Engine.time_scale = time_scale
@@ -93,6 +94,7 @@ func check(x):
 	else:
 		Global.money += 10 #temp
 		custext.get_child(0).text = "Not enough..."
+		Global.playsound("eh.mp3")
 	var tween = create_tween()
 	tween.tween_property(custext, "modulate:a", 0, 1.5)
 	tween.tween_callback(func():
@@ -104,6 +106,14 @@ func check(x):
 	new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
+	var anim = $Person/AnimationPlayer2.get_animation("idle")
+	var track_idx = anim.find_track("TextureRect:texture", Animation.TYPE_VALUE)
+	@warning_ignore("integer_division")
+	var cusnumber = randi_range(0, len(customers)/2 - 1) * 2
+	if track_idx != -1:
+		anim.track_set_key_value(track_idx, 0, customers[cusnumber])
+		anim.track_set_key_value(track_idx, 1, customers[cusnumber + 1])
+	$Person/TextureRect.position.y = randf_range(2, 5) * -5
 	$Person/AnimationPlayer.play("enter")
 	await $Person/AnimationPlayer.animation_finished
 	Global.playsound("ding.mp3")

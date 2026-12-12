@@ -4,6 +4,7 @@ signal check
 signal reset
 signal hover(ishovering:bool)
 signal foodgiven(fullness:float)
+signal starttime(time:float)
 
 signal transition
 
@@ -70,6 +71,7 @@ func playsound(sound):
 	return audio
 
 func switchscene(scene):
+	get_viewport().gui_disable_input = true
 	var tween = create_tween()
 	tween.tween_property(Transition, "modulate:a", 1, 1)
 	tween.tween_callback(func():
@@ -77,5 +79,6 @@ func switchscene(scene):
 		var tweens = create_tween()
 		tweens.tween_property(Transition, "modulate:a", 0, 1)
 		tweens.tween_callback(func():
+			get_viewport().gui_disable_input = false
 			emit_signal("transition")))
 	

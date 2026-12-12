@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1r1fkovnht7g" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://djwohgukcvqw0" path="res://item.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bvg63fesvvdg" path="res://images/outside.png" id="2_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://66evc7ycg23b" path="res://images/kaseoh.png" id="2_82xsv"]
 [ext_resource type="Script" uid="uid://bvs11acd264na" path="res://board.gd" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dii8g51l6k3x8" path="res://images/plate.png" id="3_5vw27"]
@@ -23,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://v6vk6wqsabp1" path="res://images/reset.png" id="13_vivmo"]
 [ext_resource type="Texture2D" uid="uid://b4a8a7f3g8iyf" path="res://images/chat.png" id="15_2cqfq"]
 [ext_resource type="AudioStream" uid="uid://c5chqsaldolkh" path="res://music/Background music #1.mp3" id="22_ryguw"]
+[ext_resource type="Texture2D" uid="uid://uhwp7wde5js5" path="res://images/Screenshot 2026-12-12 131046.png" id="25_a6jrf"]
+[ext_resource type="Script" uid="uid://cx703lk3x36d3" path="res://timer.gd" id="26_xuqvo"]
+[ext_resource type="AudioStream" uid="uid://navxwbdmb0t2" path="res://sounds/ticktock.mp3" id="27_qsp4k"]
 
 [sub_resource type="Animation" id="Animation_efxa6"]
 length = 0.001
@@ -118,6 +122,13 @@ _data = {
 [node name="Main" type="Node2D" unique_id=1225713250]
 script = ExtResource("1_1bvp3")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=464321841]
+offset_left = -78.0
+offset_top = -22.0
+offset_right = 1252.0
+offset_bottom = 657.0
+texture = ExtResource("2_1u8w0")
+
 [node name="flash" type="ColorRect" parent="." unique_id=166822803]
 visible = false
 top_level = true
@@ -134,10 +145,10 @@ scale = Vector2(8.305772, 8.292306)
 libraries/ = SubResource("AnimationLibrary_ycdy4")
 
 [node name="TextureRect" type="TextureRect" parent="Person" unique_id=1285930845]
-offset_left = -16.37415
-offset_top = -11.938778
-offset_right = 40.333416
-offset_bottom = 44.61967
+offset_left = -16.374
+offset_top = -10.0
+offset_right = 40.333565
+offset_bottom = 46.55845
 texture = ExtResource("2_82xsv")
 expand_mode = 1
 stretch_mode = 5
@@ -217,9 +228,9 @@ script = ExtResource("3_1bvp3")
 
 [node name="CenterContainer3" type="CenterContainer" parent="Board" unique_id=929240611]
 layout_mode = 0
-offset_left = 111.0
+offset_left = 95.0
 offset_top = 30.0
-offset_right = 502.0
+offset_right = 535.0
 offset_bottom = 218.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Board/CenterContainer3" unique_id=207443076]
@@ -396,3 +407,21 @@ stream = ExtResource("22_ryguw")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1894656664]
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 63.0
+offset_bottom = 628.0
+max_value = 200.0
+value = 200.0
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("25_a6jrf")
+texture_progress = ExtResource("25_a6jrf")
+tint_under = Color(0, 0, 0, 0.5254902)
+script = ExtResource("26_xuqvo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TextureProgressBar" unique_id=1969524145]
+stream = ExtResource("27_qsp4k")
+bus = &"SFX"

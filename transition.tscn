@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7jlvswh1m5k"]
+
+[node name="Transition" type="Node2D" unique_id=799711438]
+modulate = Color(1, 1, 1, 0)
+top_level = true
+z_index = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=487595844]
+offset_left = -58.0
+offset_top = -62.0
+offset_right = 1274.0
+offset_bottom = 769.0
+color = Color(0, 0, 0, 1)

@@ -14,6 +14,7 @@ var personality
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await Global.transition
 	Global.board = $Board
 	$reset.mouse_entered.connect(func():
 		$reset.flip_h = true)
@@ -34,6 +35,12 @@ func _ready() -> void:
 		slicesmod[2] *= 0.75)
 	Global.foodgiven.connect(check)
 	await get_tree().process_frame
+	var audio = Global.playsound("daystart.mp3")
+	await audio.finished
+	if $bg/Windowleft/windowright.position.x != -180:
+		var tween = create_tween()
+		tween.tween_property($bg/Windowleft/windowright, "position:x", -180, 1)
+	
 	new_customer()
 
 func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
@@ -43,17 +50,14 @@ func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 
 	
 func check(x):
+	$Requirements.hide()
+	$bg/data.hide()
 	for i in range(3):
 		slices[i]["value"] *= slicesmod[i]
 	if x > slices[0]["value"]:
 		if x - slices[0]["value"] > slices[1]["value"]:
 			custext.get_child(0).text = "Too much..."
-			var blehaudio := AudioStreamPlayer.new()
-			blehaudio.stream = load("res://sounds/bleh.wav")
-			blehaudio.bus = "SFX"
-			blehaudio.finished.connect(blehaudio.queue_free)
-			add_child(blehaudio)
-			blehaudio.play()
+			Global.playsound("bleh.wav")
 		else:
 			Global.money += 10 #temp
 			var treshold = (x - slices[0]["value"]) / slices[1]["value"]
@@ -67,18 +71,8 @@ func check(x):
 				$flash.hide()
 				$flash.modulate.a = 1
 				)
-			var audio := AudioStreamPlayer.new()
-			audio.stream = load("res://sounds/new.wav")
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play()
-			var mmaudio := AudioStreamPlayer.new()
-			mmaudio.stream = load("res://sounds/mmmm.wav")
-			mmaudio.bus = "SFX"
-			mmaudio.finished.connect(mmaudio.queue_free)
-			add_child(mmaudio)
-			mmaudio.play()
+			Global.playsound("new.wav")
+			Global.playsound("mmmm.wav")
 			var combo = Global.load_json("combo.json")
 			for i in Global.currentcombos:
 				var evolve = true
@@ -93,12 +87,7 @@ func check(x):
 				if (treshold < Threshold and Threshold > 0) or (treshold > Threshold and Threshold < 0):
 					evolve = false
 				if evolve:
-					var tada := AudioStreamPlayer.new()
-					tada.stream = load("res://sounds/tada.wav")
-					tada.bus = "SFX"
-					tada.finished.connect(tada.queue_free)
-					add_child(tada)
-					tada.play()
+					Global.playsound("tada.wav")
 					Global.Comboevo.append(i)
 			custext.get_child(0).text = "Thanks!"
 	else:
@@ -115,14 +104,13 @@ func check(x):
 	new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
-	if $Bg/Windowleft/windowright.position.x != -520:
-		var tween = create_tween()
-		tween.tween_property($Bg/Windowleft/windowright, "position:x", -520, 1)
 	$Person/AnimationPlayer.play("enter")
 	await $Person/AnimationPlayer.animation_finished
+	Global.playsound("ding.mp3")
 	personality = Global.personalities.pick_random()
 	$Requirements/Personality.text = personality
 	custext.show()
+	
 	var type = Global.load_json("types.json")
 	requirements = {}
 	for i in range(0, randi_range(1, 4)):
@@ -148,4 +136,6 @@ func new_customer():
 	{"label": "over", "value": randf_range(50, 100), "color": Color("fd4700ff")}
 ]
 	$Requirements/circle.set_data(slices)
+	$Requirements.show()
+	$bg/data.show()
 	Global.emit_signal("check")

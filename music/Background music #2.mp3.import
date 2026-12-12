@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dem6lulsxhm1o"
+path="res://.godot/imported/Background music #2.mp3-b6359339a2750e8b45a5b58e7fee149f.mp3str"
+
+[deps]
+
+source_file="res://music/Background music #2.mp3"
+dest_files=["res://.godot/imported/Background music #2.mp3-b6359339a2750e8b45a5b58e7fee149f.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

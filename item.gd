@@ -12,7 +12,7 @@ func _ready() -> void:
 			mouse_filter = Control.MOUSE_FILTER_IGNORE
 		else:
 			set_deferred("mouse_filter", Control.MOUSE_FILTER_STOP))
-	button_down.connect(press)
+	button_down.connect(pressing)
 	if !amount == 0:
 		mouse_entered.connect(func():
 			$"../../../CanvasGroup/hover".text = food + ", " + str(amount) + " remaining"
@@ -23,15 +23,9 @@ func _ready() -> void:
 		main = $"../../.."
 
 
-func press():
+func pressing():
 	var instance = DRAGANDDROP.instantiate()
-	var audio := AudioStreamPlayer.new()
-	Global.emit_signal("hover", true)
-	audio.stream = load("res://sounds/select.wav")
-	audio.bus = "SFX"
-	audio.finished.connect(audio.queue_free)
-	add_child(audio)
-	audio.play()
+	Global.playsound("select.wav")
 	main.current = instance
 	instance.texture = texture_normal
 	add_child(instance)

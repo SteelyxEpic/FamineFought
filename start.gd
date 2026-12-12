@@ -1,22 +1,20 @@
 extends Node2D
 
 const VALUE = preload("uid://bq4vp7gejvfgw")
+const BUTTON = preload("uid://b783p6lphl0ug")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawnbuttons()
 	for i in range(4):
 		$Current.get_child(i).pressed.connect(func():
-			var audio := AudioStreamPlayer.new()
 			if len(Global.current) > i:
-				audio.stream = load("res://sounds/remove.wav")
+				Global.playsound("remove.wav")
 				Global.current.pop_at(i)
-				added(null)
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play())
+				added(null))
 	$start.pressed.connect(func():
-		get_tree().change_scene_to_file("res://main.tscn")
+		Global.switchscene("res://main.tscn")
+		
 )
 	
 func spawnbuttons():
@@ -28,12 +26,7 @@ func spawnbuttons():
 		button.stretch_mode = button.STRETCH_KEEP_ASPECT_CENTERED
 		button.custom_minimum_size = Vector2(128, 128)
 		button.mouse_entered.connect(func():
-			var audio := AudioStreamPlayer.new()
-			audio.stream = load("res://sounds/selection.wav")
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play()
+			Global.playsound("selection.wav")
 			$details/TextureRect.texture = load(foods[i]["Image"])
 			$details/title.text = i
 			$details/desc.text = foods[i]["Desc"]
@@ -49,16 +42,11 @@ func spawnbuttons():
 				$details/ScrollContainer/VBoxContainer.add_child(instance)
 				)
 		button.pressed.connect(func():
-			var audio := AudioStreamPlayer.new()
 			if len(Global.current) < 4:
-				audio.stream = load("res://sounds/place.wav")
+				Global.playsound("place.wav")
 				added(i)
 			else:
-				audio.stream = load("res://sounds/cant.wav")
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play())
+				Global.playsound("cant.wav"))
 		$ScrollContainer/GridContainer.add_child(button)
 
 func added(food):
@@ -66,6 +54,6 @@ func added(food):
 		Global.current.append(food)
 	var foods = Global.load_json("food.json")
 	for i in $Current.get_children():
-		i.texture_normal = null
+		i.texture_normal = BUTTON
 	for i in range(len(Global.current)):
 		$Current.get_children()[i].texture_normal = load(foods[Global.current[i]]["Image"])

@@ -5,6 +5,8 @@ signal reset
 signal hover(ishovering:bool)
 signal foodgiven(fullness:float)
 
+signal transition
+
 # modifiers
 signal IncreaseJustRightThreshold
 signal RemoveMinThreshold
@@ -15,19 +17,9 @@ var flavours
 var money: int = 0:
 	set(new_value):
 		if money < new_value:
-			var audio := AudioStreamPlayer.new()
-			audio.stream = load("res://sounds/kaching.wav")
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play()
+			playsound("kaching.wav")
 		else:
-			var audio := AudioStreamPlayer.new()
-			audio.stream = load("res://sounds/lose.wav")
-			audio.bus = "SFX"
-			audio.finished.connect(audio.queue_free)
-			add_child(audio)
-			audio.play()
+			playsound("lose.wav")
 		money = new_value
 
 var personalities = ["picky", "Food lover", "Critics", "Rich"]
@@ -67,3 +59,23 @@ func highestvalue(dict: Dictionary):
 			max_key = key
 			
 	return {"key": max_key, "value": max_val}
+
+func playsound(sound):
+	var audio := AudioStreamPlayer.new()
+	audio.stream = load("res://sounds/" + sound)
+	audio.bus = "SFX"
+	audio.finished.connect(audio.queue_free)
+	add_child(audio)
+	audio.play()
+	return audio
+
+func switchscene(scene):
+	var tween = create_tween()
+	tween.tween_property(Transition, "modulate:a", 1, 1)
+	tween.tween_callback(func():
+		get_tree().change_scene_to_file(scene)
+		var tweens = create_tween()
+		tweens.tween_property(Transition, "modulate:a", 0, 1)
+		tweens.tween_callback(func():
+			emit_signal("transition")))
+	

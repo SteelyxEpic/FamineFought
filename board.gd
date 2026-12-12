@@ -19,6 +19,10 @@ func _ready() -> void:
 	ori = global_position
 	mouse_entered.connect(func(): 
 		mousein = true
+		for i in $CenterContainer3/HBoxContainer.get_children():
+			if i.self_modulate.a == 0:
+				$"..".current.board = self
+				break
 		if $"..".current and $CenterContainer3/HBoxContainer.get_child_count() < 3:
 			$"..".current.board = self)
 	mouse_exited.connect(func(): 
@@ -33,8 +37,9 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_released("mouse1hold") and offset != Vector2.ZERO:
 		mouse_filter = MOUSE_FILTER_PASS
 		modulate.a = 1
-		var rect: Rect2 = $"../Bg/window".get_global_rect()
-		if get_global_rect().get_center().distance_to(rect.get_center()) < 50:
+		var rect: Rect2 = $"../bg/window".get_global_rect()
+		print(get_global_rect().get_center().distance_to(rect.get_center()))
+		if get_global_rect().get_center().distance_to(rect.get_center()) < 100:
 			Global.emit_signal("foodgiven", fullness)
 			reset(false)
 		global_position = ori
@@ -72,6 +77,7 @@ func check():
 	$"../Requirements/combos".text = "[color=#000000]"
 	for i in checking[0]:
 		$"../Requirements/combos".text += "\n" + i
+	$"../Requirements/combos".text += "[/color]"
 	var multi = checking[1]
 	flavour = {}
 	for i in foods:
@@ -97,12 +103,7 @@ func reset(full = true):
 		if full:
 			i.par.amount += 1
 	if full:
-		var audio := AudioStreamPlayer.new()
-		audio.stream = load("res://sounds/discard.wav")
-		audio.bus = "SFX"
-		audio.finished.connect(audio.queue_free)
-		add_child(audio)
-		audio.play()
+		Global.playsound("discard.wav")
 	Global.emit_signal("check")
 	
 
@@ -147,7 +148,7 @@ func checkfood(foods:Array):
 				break
 		if allowcombo:
 			if Global.Comboevo.has(i):
-				types.append("[font_size=28][pulse freq=3.0 color=#ff0000]" + combo[i]["Evo"]["name"] + "[/pulse][/font_size]")
+				types.append("[font_size=28][pulse freq=3.0][color=#ff0000]" + combo[i]["Evo"]["name"] + "[/color][/pulse][/font_size]")
 				for combomult in combo[i]["Evo"]["Increase"].keys():
 					multiplier[combomult] *= combo[i]["Evo"]["Increase"][combomult]
 				for effect in combo[i]["Evo"].get("Effects", []):

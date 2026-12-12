@@ -177,5 +177,65 @@
 		"salty": 0.5
 	  }
 	}
-  }
+  },
+
+  "A fair breakfast": {
+	"Requirements": {
+	  "Contains": {
+		"caffiene": 1,
+		"sweet": 1,
+		"meaty": 1
+	}
+	},
+	"Increase": {
+	  "caffiene": 2,
+	  "sweet": 1.5,
+	  "meaty": 1.5
+	},
+	"Evo": {
+	  "name": "The PERFECT breakfast",
+	"Requirements":{
+		"Threshold": 0.9
+	},
+	  "Increase": {
+	  "caffiene": 2,
+	  "sweet": 2,
+	  "meaty": 2,
+		"sour": 0,
+		"bitter": 0,
+		"creamy": 0,
+		"umami": 0,
+		"salty": 0
+	  }
+	}
+  },
+
+ "A lite snack": {
+	"Requirements": {
+	  "Contains": {
+		"meaty": 1,
+		"umami": 1,
+		"salty": 1
+	}
+	},
+	"Increase": {
+	  "meaty": 2,
+		"umami": 2,
+		"salty": 1.5,
+	  "sweet": 0.5,
+		
+	},
+	"Evo": {
+	  "name": "The PERFECT snack",
+	"Requirements":{
+		"Threshold": 0.9
+	},
+	  "Increase": {
+	  "meaty": 3,
+		"umami": 3,
+		"salty": 3,
+	  "sweet": 0,
+	  }
+	}
+  },
 }

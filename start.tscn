@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="3_oiuna"]
 [ext_resource type="Texture2D" uid="uid://nfgfu1waadog" path="res://images/start.png" id="5_g38d0"]
 [ext_resource type="Texture2D" uid="uid://yt8o36v3nr74" path="res://images/logo.png" id="6_4a3qj"]
+[ext_resource type="Script" uid="uid://cj8oqetq3ff5k" path="res://startmain.gd" id="7_da165"]
 [ext_resource type="Texture2D" uid="uid://dweq1fq5l3g12" path="res://images/anotherbutton.png" id="7_g38d0"]
 [ext_resource type="Texture2D" uid="uid://dy8in3mwae113" path="res://images/chef.png" id="9_gophc"]
 [ext_resource type="Script" uid="uid://etibcpqlkhlc" path="res://evo.gd" id="10_p0nl4"]
@@ -28,6 +29,7 @@ bus = &"Music"
 parameters/looping = true
 
 [node name="select" type="Node2D" parent="." unique_id=1516507343]
+visible = false
 script = ExtResource("1_qn1rc")
 
 [node name="TextureRect2" type="TextureRect" parent="select" unique_id=199549061]
@@ -138,11 +140,13 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Main" type="Node2D" parent="." unique_id=667344518]
-visible = false
+script = ExtResource("7_da165")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Main" unique_id=106251262]
-offset_right = 1151.0
-offset_bottom = 646.0
+offset_left = 406.0
+offset_right = 768.0
+offset_bottom = 652.0
+alignment = 1
 
 [node name="title" type="TextureRect" parent="Main/VBoxContainer" unique_id=208708300]
 custom_minimum_size = Vector2(256, 256)
@@ -159,10 +163,11 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Main/VBoxContainer/TextureButton2" unique_id=1811707938]
 layout_mode = 0
-offset_left = 433.0
-offset_top = 15.0
-offset_right = 715.0
-offset_bottom = 112.0
+offset_left = 45.0
+offset_top = 16.0
+offset_right = 327.0
+offset_bottom = 113.0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_oiuna")
 theme_override_font_sizes/normal_font_size = 60
@@ -179,10 +184,11 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Main/VBoxContainer/TextureButton3" unique_id=1816571476]
 layout_mode = 0
-offset_left = 433.0
-offset_top = 15.0
-offset_right = 715.0
-offset_bottom = 112.0
+offset_left = 45.0
+offset_top = 16.0
+offset_right = 327.0
+offset_bottom = 113.0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_oiuna")
 theme_override_font_sizes/normal_font_size = 60
@@ -199,10 +205,11 @@ stretch_mode = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Main/VBoxContainer/TextureButton4" unique_id=1833390691]
 layout_mode = 0
-offset_left = 433.0
-offset_top = 15.0
-offset_right = 715.0
-offset_bottom = 112.0
+offset_left = 45.0
+offset_top = 16.0
+offset_right = 327.0
+offset_bottom = 113.0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_oiuna")
 theme_override_font_sizes/normal_font_size = 60
@@ -222,11 +229,16 @@ stretch_mode = 5
 visible = false
 script = ExtResource("10_p0nl4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Evo" unique_id=1599523794]
-offset_left = 316.0
-offset_top = 101.0
-offset_right = 844.0
-offset_bottom = 375.0
+[node name="ScrollContainer" type="ScrollContainer" parent="Evo" unique_id=954203370]
+offset_left = 323.0
+offset_top = 102.0
+offset_right = 854.0
+offset_bottom = 638.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Evo/ScrollContainer" unique_id=1599523794]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Evo" unique_id=2081910301]
@@ -235,6 +247,37 @@ offset_bottom = 134.0
 theme_override_fonts/normal_font = ExtResource("3_oiuna")
 theme_override_font_sizes/normal_font_size = 60
 text = "Evolution toggle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="RichTextLabel" parent="Evo" unique_id=1705731823]
+offset_left = 7.0
+offset_top = 106.0
+offset_right = 320.0
+offset_bottom = 185.0
+theme_override_fonts/normal_font = ExtResource("3_oiuna")
+theme_override_font_sizes/normal_font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title3" type="RichTextLabel" parent="Evo" unique_id=61347312]
+offset_left = 8.0
+offset_top = 188.0
+offset_right = 321.0
+offset_bottom = 267.0
+theme_override_fonts/normal_font = ExtResource("3_oiuna")
+theme_override_font_sizes/normal_font_size = 40
+text = "BECOMES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="RichTextLabel" parent="Evo" unique_id=986698996]
+offset_left = 8.0
+offset_top = 269.0
+offset_right = 321.0
+offset_bottom = 348.0
+theme_override_fonts/normal_font = ExtResource("3_oiuna")
+theme_override_font_sizes/normal_font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -6,12 +6,21 @@ func _ready() -> void:
 	$next.pressed.connect(func():
 		Global.switchscene("res://main.tscn"))
 	var currentevo = Global.load_json()
+	var combos = Global.load_json("combo.json")
 	for i in currentevo:
 		var check := CheckBox.new()
+		check.add_theme_font_size_override("font_size", 20)
 		check.text = i
+		check.mouse_entered.connect(func():
+			$Title.text = i
+			$Title2.text = combos[i]["Evo"]["name"])
 		check.toggled.connect(func(t):
 			if t:
 				Global.Comboevo.append(i)
+				check.add_theme_font_size_override("font_size", 40)
+				check.text = combos[i]["Evo"]["name"]
 			else:
-				Global.Comboevo.erase(i))
-		$VBoxContainer.add_child(check)
+				Global.Comboevo.erase(i)
+				check.add_theme_font_size_override("font_size", 20)
+				check.text = i)
+		$ScrollContainer/VBoxContainer.add_child(check)

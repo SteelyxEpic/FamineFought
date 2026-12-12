@@ -453,6 +453,7 @@ bbcode_enabled = true
 text = "[color=#000000]dfdasfa[pulse freq=4.0][color=#ff0000]danger zone[/color][/pulse]![/color]"
 
 [node name="flavourskaseoh" type="ScrollContainer" parent="." unique_id=252878719]
+visible = false
 offset_left = 864.0
 offset_top = 335.0
 offset_right = 1140.0

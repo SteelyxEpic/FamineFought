@@ -166,6 +166,7 @@ func check(x):
 			$AudioStreamPlayer2D.play()
 			$Requirements.show()
 			$Board.show()
+			$flavourskaseoh.show()
 			$reset.show()
 			$TextureProgressBar.show()
 			$CenterContainer.show()

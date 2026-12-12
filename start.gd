@@ -12,7 +12,14 @@ func _ready() -> void:
 				Global.playsound("remove.wav")
 				Global.current.pop_at(i)
 				added(null))
-	$start.pressed.connect(func():
+	$next.pressed.connect(func():
+		var tween = create_tween()
+		tween.tween_property(self, "position:y", -705.0, 2)
+		get_viewport().gui_disable_input = true
+		await tween.finished
+		get_viewport().gui_disable_input = false
+		hide()
+		$"../Evo".show()
 		Global.switchscene("res://main.tscn")
 		
 )

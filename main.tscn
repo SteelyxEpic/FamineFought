@@ -119,6 +119,43 @@ _data = {
 &"idle": SubResource("Animation_d13ii")
 }
 
+[sub_resource type="Animation" id="Animation_a6jrf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_82xsv")]
+}
+
+[sub_resource type="Animation" id="Animation_xuqvo"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_82xsv"), ExtResource("3_getpj")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qsp4k"]
+_data = {
+&"RESET": SubResource("Animation_a6jrf"),
+&"idle": SubResource("Animation_xuqvo")
+}
+
 [node name="Main" type="Node2D" unique_id=1225713250]
 script = ExtResource("1_1bvp3")
 
@@ -155,6 +192,19 @@ stretch_mode = 5
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Person" unique_id=1019170641]
 libraries/ = SubResource("AnimationLibrary_1u8w0")
+autoplay = &"idle"
+
+[node name="Kaseoh" type="TextureRect" parent="." unique_id=730500416]
+visible = false
+modulate = Color(0.81960785, 0.89411765, 0.77254903, 1)
+offset_left = 262.0
+offset_top = 695.0
+offset_right = 972.9983
+offset_bottom = 1309.0
+texture = ExtResource("2_82xsv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Kaseoh" unique_id=306353242]
+libraries/ = SubResource("AnimationLibrary_qsp4k")
 autoplay = &"idle"
 
 [node name="bg" type="TextureRect" parent="." unique_id=1053356318]
@@ -346,8 +396,8 @@ vertical_alignment = 1
 
 [node name="text" type="TextureRect" parent="." unique_id=876837234]
 visible = false
-offset_left = 359.0
-offset_top = -20.0
+offset_left = 336.0
+offset_top = -31.0
 offset_right = 802.0
 offset_bottom = 237.0
 texture = ExtResource("15_2cqfq")
@@ -355,12 +405,12 @@ expand_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="text" unique_id=61960760]
 layout_mode = 0
-offset_left = 57.0
-offset_top = 51.0
-offset_right = 364.0
+offset_left = 84.0
+offset_top = 52.0
+offset_right = 386.0
 offset_bottom = 179.0
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
-theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/normal_font_size = 23
 
 [node name="Requirements" type="VBoxContainer" parent="." unique_id=1914994648]
 visible = false

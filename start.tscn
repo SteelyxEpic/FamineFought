@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://yt8o36v3nr74" path="res://images/logo.png" id="6_4a3qj"]
 [ext_resource type="Texture2D" uid="uid://dweq1fq5l3g12" path="res://images/anotherbutton.png" id="7_g38d0"]
 [ext_resource type="Texture2D" uid="uid://dy8in3mwae113" path="res://images/chef.png" id="9_gophc"]
+[ext_resource type="Script" uid="uid://etibcpqlkhlc" path="res://evo.gd" id="10_p0nl4"]
 
 [node name="Start" type="Node2D" unique_id=740529772]
 
@@ -127,7 +128,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="start" type="TextureButton" parent="select" unique_id=1939607280]
+[node name="next" type="TextureButton" parent="select" unique_id=1939607280]
 offset_left = 1026.0
 offset_top = 559.0
 offset_right = 1138.0
@@ -216,3 +217,23 @@ offset_right = 336.0
 offset_bottom = 288.0
 texture = ExtResource("9_gophc")
 stretch_mode = 5
+
+[node name="Evo" type="Node2D" parent="." unique_id=963303029]
+visible = false
+script = ExtResource("10_p0nl4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Evo" unique_id=1599523794]
+offset_left = 316.0
+offset_top = 101.0
+offset_right = 844.0
+offset_bottom = 375.0
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Evo" unique_id=2081910301]
+offset_right = 1151.0
+offset_bottom = 134.0
+theme_override_fonts/normal_font = ExtResource("3_oiuna")
+theme_override_font_sizes/normal_font_size = 60
+text = "Evolution toggle"
+horizontal_alignment = 1
+vertical_alignment = 1

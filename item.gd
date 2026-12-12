@@ -25,6 +25,7 @@ func _ready() -> void:
 
 func pressing():
 	var instance = DRAGANDDROP.instantiate()
+	Global.emit_signal("hover", true)
 	Global.playsound("select.wav")
 	main.current = instance
 	instance.texture = texture_normal

@@ -10,6 +10,7 @@ var current
 ]
 @export var slicesmod: Array[float] = [1, 1, 1]
 @onready var customers = [preload("uid://ctdnwdxm6gcxd"), preload("uid://cq0ujmpb562hx"), preload("uid://cvxah4nccycq2"), preload("uid://ck10201tdahqj")]
+var cusserved = 0
 var requirements = {}
 var personality
 
@@ -49,6 +50,10 @@ func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 	await get_tree().create_timer(duration, true, false, true).timeout
 	Engine.time_scale = 1.0
 
+func movekaseoh():
+	var tween = create_tween()
+	tween.tween_property($Kaseoh, "position", Vector2(randf_range(-213.0, 728.0), randf_range(-16.0, 232.0)), 4)
+	tween.finished.connect(movekaseoh)
 	
 func check(x):
 	$Requirements.hide()
@@ -89,6 +94,10 @@ func check(x):
 					evolve = false
 				if evolve:
 					Global.playsound("tada.wav")
+					var data = Global.load_json()
+					data.append(i)
+					print(data)
+					Global.save_json(data)
 					Global.Comboevo.append(i)
 			custext.get_child(0).text = "Thanks!"
 	else:
@@ -103,7 +112,30 @@ func check(x):
 	$Person/AnimationPlayer.play("leave")
 	await $Person/AnimationPlayer.animation_finished
 	slicesmod = [1, 1, 1]
-	new_customer()
+	cusserved += 1
+	if cusserved == 10:
+		$Person.hide()
+		$AudioStreamPlayer2D.stop()
+		var tweens = create_tween()
+		tweens.tween_property($bg, "position:y", 750, 3)
+		await tweens.finished
+		$bg.hide()
+		tweens = create_tween()
+		$Kaseoh.show()
+		tweens.tween_property($Kaseoh, "position:y", 55, 3.78)
+		await Global.playsound("kaseohappear.mp3").finished
+		await get_tree().create_timer(0.5).timeout
+		await Global.playsound("ready.mp3").finished
+		await get_tree().create_timer(0.5).timeout
+		Global.emit_signal("starttime", 120)
+		movekaseoh()
+		$AudioStreamPlayer2D.stream = preload("uid://b072tca6hoy73")
+		$AudioStreamPlayer2D.play()
+		$Requirements.show()
+		$Requirements/Personality.text = "EVERYTHING"
+		$Requirements/circle.hide()
+	else:
+		new_customer()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func new_customer():
 	var anim = $Person/AnimationPlayer2.get_animation("idle")
@@ -139,7 +171,7 @@ func new_customer():
 		else:
 			temptext += "A little "
 		temptext += key
-	custext.get_child(0).text = "give me something " + temptext
+	custext.get_child(0).text = "Give me something " + temptext
 	slices = [
 	{"label": "under", "value": randf_range(50, 100), "color": Color("bab100ff")},
 	{"label": "just right", "value": randf_range(50, 100), "color": Color("00ab6aff")},

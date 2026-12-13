@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b783p6lphl0ug" path="res://images/button.png" id="2_y5hus"]
 [ext_resource type="AudioStream" uid="uid://dem6lulsxhm1o" path="res://music/Background music #2.mp3" id="3_1n0d2"]
 [ext_resource type="FontFile" uid="uid://dgxwgp5tvt6m0" path="res://PixelifySans-VariableFont_wght.ttf" id="3_oiuna"]
+[ext_resource type="Texture2D" uid="uid://cq0xgaiylm16t" path="res://images/shiny.png" id="5_1colc"]
 [ext_resource type="Texture2D" uid="uid://nfgfu1waadog" path="res://images/start.png" id="5_g38d0"]
 [ext_resource type="Texture2D" uid="uid://yt8o36v3nr74" path="res://images/logo.png" id="6_4a3qj"]
 [ext_resource type="Script" uid="uid://cj8oqetq3ff5k" path="res://startmain.gd" id="7_da165"]
@@ -182,11 +183,35 @@ texture_normal = ExtResource("2_y5hus")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="TextureRect" type="TextureRect" parent="select/Current/TextureButton" unique_id=30126852]
+visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 130.0
+offset_bottom = 155.0
+texture = ExtResource("5_1colc")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TextureButton2" type="TextureButton" parent="select/Current" unique_id=414525185]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture_normal = ExtResource("2_y5hus")
 ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="select/Current/TextureButton2" unique_id=1325101151]
+visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 130.0
+offset_bottom = 155.0
+texture = ExtResource("5_1colc")
+expand_mode = 1
 stretch_mode = 5
 
 [node name="TextureButton3" type="TextureButton" parent="select/Current" unique_id=1072333798]
@@ -196,11 +221,35 @@ texture_normal = ExtResource("2_y5hus")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="TextureRect" type="TextureRect" parent="select/Current/TextureButton3" unique_id=1615807349]
+visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 130.0
+offset_bottom = 155.0
+texture = ExtResource("5_1colc")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TextureButton4" type="TextureButton" parent="select/Current" unique_id=810013509]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture_normal = ExtResource("2_y5hus")
 ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="select/Current/TextureButton4" unique_id=1257321420]
+visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 130.0
+offset_bottom = 155.0
+texture = ExtResource("5_1colc")
+expand_mode = 1
 stretch_mode = 5
 
 [node name="details" type="Node2D" parent="select" unique_id=605478481]

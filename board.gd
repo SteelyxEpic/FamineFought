@@ -52,13 +52,19 @@ func _process(_delta: float) -> void:
 		offset = Vector2.ZERO
 	if abs(offset.length()) > 0:
 		global_position = get_global_mouse_position() + offset
-
+func shinycheck(food):
+	
+	for i in $CenterContainer3/HBoxContainer.get_children():
+		if i.par.food == food:
+			return true
+	return false
 func enter(target:TextureButton):
 	$AudioStreamPlayer2D.play()
 	var item:TextureButton = ITEM.instantiate()
 	item.texture_normal = target.texture_normal
 	item.main = target.main
 	item.amount = 0
+	item.shiny = target.shiny
 	if target.par:
 		item.par = target.par
 		target.queue_free()
@@ -76,7 +82,7 @@ func check():
 	for i in $CenterContainer3/HBoxContainer.get_children():
 		var food = Global.load_json("food.json")
 		var cur = food[i.par.food]
-		var value = Global.foodcheck(cur)
+		var value = Global.foodcheck(cur, 2 if i.shiny else 1)
 		foods.append(value)
 	var checking = checkfood(foods)
 	print(Global.currentcombos)
@@ -118,6 +124,14 @@ func reset(full = true):
 		i.queue_free()
 		if full:
 			i.par.amount += 1
+		else:
+			if i.par.amount == 0:
+				var data = Global.load_json()
+				if not data["food"].has(i):
+					Global.playsound("tada.wav")
+					data["food"].append(i)
+					print(data)
+					Global.save_json(data)
 	if full:
 		Global.playsound("discard.wav")
 	else:

@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://2217pnvnwy07" path="res://circle.gd" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://v6vk6wqsabp1" path="res://images/reset.png" id="13_vivmo"]
 [ext_resource type="Texture2D" uid="uid://b4a8a7f3g8iyf" path="res://images/chat.png" id="15_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://ujm4xnr4hx0y" path="res://images/rightclick.png" id="21_kq58d"]
 [ext_resource type="AudioStream" uid="uid://c5chqsaldolkh" path="res://music/Background music #1.mp3" id="22_ryguw"]
 [ext_resource type="Texture2D" uid="uid://uhwp7wde5js5" path="res://images/Screenshot 2026-12-12 131046.png" id="25_a6jrf"]
 [ext_resource type="Script" uid="uid://cx703lk3x36d3" path="res://timer.gd" id="26_xuqvo"]
@@ -360,7 +361,7 @@ visible = false
 offset_left = 411.0
 offset_top = 138.0
 offset_right = 634.0
-offset_bottom = 188.0
+offset_bottom = 260.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
@@ -370,8 +371,28 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 autowrap_trim_flags = 0
-vertical_alignment = 1
 script = ExtResource("6_7mycd")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasGroup/hover" unique_id=929212457]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 31.0
+offset_right = 45.0
+offset_bottom = 80.0
+texture = ExtResource("21_kq58d")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/hover" unique_id=849784222]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 37.0
+offset_right = 122.0
+offset_bottom = 72.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 22
+text = "TO EAT"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="hover2" type="RichTextLabel" parent="CanvasGroup" unique_id=666461615]
 offset_left = 411.0

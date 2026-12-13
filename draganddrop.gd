@@ -22,6 +22,12 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_released("mouse1hold"):
 		Global.emit_signal("hover", false)
 		if board:
+			if get_parent().shiny:
+				
+				if board.shinycheck(get_parent().food):
+					Global.playsound("cant.wav")
+					queue_free()
+					return
 			get_parent().amount -= 1
 			board.enter(get_parent())
 		elif get_parent().par:

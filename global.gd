@@ -15,6 +15,7 @@ signal RemoveMinThreshold
 
 const JSON_PATH = "user://unlockedevos.json"
 var current = []
+var shinies = []
 var board
 var resist
 var flavours
@@ -44,13 +45,13 @@ func load_json(file_path: String = JSON_PATH):
 	var data = JSON.parse_string(json_text)
 	return data
 
-func foodcheck(food) -> Dictionary:
+func foodcheck(food, modifyer = 1) -> Dictionary:
 	var total := 0.0
 	for i in food["Types"].values():
 		total += i
 	var value = food["Types"].duplicate(true)
 	for i in value.keys():
-		value[i] = (value[i] / total) * food["value"]
+		value[i] = (value[i] / total) * food["value"] * modifyer
 	return value
 	
 

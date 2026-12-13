@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://sdmk0g4jjp50" path="res://icon.svg" id="1_tnite"]
 [ext_resource type="Script" uid="uid://cu7yhxgyewyd8" path="res://item.gd" id="2_ttk8k"]
+[ext_resource type="Texture2D" uid="uid://cq0xgaiylm16t" path="res://images/shiny.png" id="3_kg5e7"]
 
 [node name="item" type="TextureButton" unique_id=1021992634]
 custom_minimum_size = Vector2(128, 128)
@@ -11,3 +12,13 @@ texture_normal = ExtResource("1_tnite")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_ttk8k")
+
+[node name="shiny" type="TextureRect" parent="." unique_id=1694927476]
+visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("3_kg5e7")
+expand_mode = 1
+stretch_mode = 5

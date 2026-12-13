@@ -2,6 +2,8 @@ extends Node2D
 
 const VALUE = preload("uid://bq4vp7gejvfgw")
 const BUTTON = preload("uid://b783p6lphl0ug")
+const SHINY = preload("uid://cq0xgaiylm16t")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,11 +36,39 @@ func spawnbuttons():
 		button.ignore_texture_size = true
 		button.stretch_mode = button.STRETCH_KEEP_ASPECT_CENTERED
 		button.custom_minimum_size = Vector2(128, 128)
+		var shine := TextureRect.new()
+		shine.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shine.custom_minimum_size = Vector2(128, 128)
+		shine.texture = SHINY
+		if not Global.shinies.has(i):
+			shine.hide()
+		button.add_child(shine)
 		button.mouse_entered.connect(func():
 			Global.playsound("selection.wav")
 			$details/TextureRect.texture = load(foods[i]["Image"])
 			$details/title.text = i
-			$details/desc.text = foods[i]["Desc"]
+			var data = Global.load_json()
+			if data["food"].has(i):
+				if Global.shinies.has(i):
+					$details/desc.text = "Right click to De-evolve!\n"
+				else:
+					$details/desc.text = "Right click to Evolve!\n"
+				for connection in button.gui_input.get_connections():
+					button.gui_input.disconnect(connection.callable)
+				button.gui_input.connect(func(event: InputEvent):
+					if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+						if Global.shinies.has(i):
+							Global.shinies.erase(i)
+							shine.hide()
+						else:
+							Global.shinies.append(i)
+							shine.show()
+						added(null)
+						button.emit_signal("mouse_entered")
+				)
+			else:
+				$details/desc.text = ""
+			$details/desc.text += foods[i]["Desc"]
 			for x in $details/ScrollContainer/VBoxContainer.get_children():
 				x.queue_free()
 			var total = 0
@@ -65,4 +95,8 @@ func added(food):
 	for i in $Current.get_children():
 		i.texture_normal = BUTTON
 	for i in range(len(Global.current)):
-		$Current.get_children()[i].texture_normal = load(foods[Global.current[i]]["Image"])
+		$Current.get_child(i).texture_normal = load(foods[Global.current[i]]["Image"])
+		if Global.shinies.has(Global.current[i]):
+			$Current.get_children()[i].get_child(0).show()
+		else:
+			$Current.get_children()[i].get_child(0).hide()

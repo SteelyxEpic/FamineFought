@@ -1,4 +1,24 @@
 ## Famine Fought
+Welcome to Famine Fought, a build your own mix and match Roguelike for the MFG Gambler's Game Jam!
+This game will test you on your ability to think fast, place fast and most of all eat fast!
+## Theme: Cranked to 11
+This game originally had 15 features but we lowered it to 6 and half of that is why we think this game is cranked ALL THE WAY!
+So our implementation of this theme is what we call "EVERYTHING EVOLVES"
+your food? EVOLVED
+your combos? EVOLVED
+your customers? EVOLVED INTO THE GREAT KASEOH
+your time? EVOLVED (better players can beat this game wickedly faster than beginners)
+## How to play
+The game has 3 core mechanics:
+### Combos
+When you pair the right types of food together, you'll get a little bonus. More on this later!~
+### Combo Evolution
+When you did a combo within a certain condition (figure that out yourself <3), you can unlock an evolution which you can toggle on or off during setup
+### Eat your own food
+If you right click on your food, you can eat it which makes the customers hungrier and might increase their treshold. (Widens the treshold so you won't lose)
+
+The game is all about managing your time, you get 90 seconds to serve as many customers as you can. The more satisfied customers, the more stars you'll get. Get a full 5 star rating and the final boss KaseOh (def not CaseOH) will appear and you'll have to defeat him!
+Be warned, every time you don't satisfy the customer, you might lose time or you might lose stars
 
 ## Combos
 There's a combo for every single food that would buff one of their traits but be careful, combos can help you just as much as they can harm you

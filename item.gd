@@ -4,6 +4,13 @@ const DRAGANDDROP = preload("uid://dglm6740pptoq")
 @export var amount: int = 10
 @export var par: TextureButton
 @export var food: String
+@export var shiny: bool:
+	set(new_value):
+		if new_value:
+			get_child(0).show()
+		else:
+			get_child(0).hide()
+		shiny = new_value
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

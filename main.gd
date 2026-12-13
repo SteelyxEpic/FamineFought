@@ -37,6 +37,7 @@ func _ready() -> void:
 	for i in range(len( Global.current)):
 		$CenterContainer/VBoxContainer.get_child(i).texture_normal = load(food[Global.current[i]]["Image"])
 		$CenterContainer/VBoxContainer.get_child(i).food = Global.current[i]
+		$CenterContainer/VBoxContainer.get_child(i).shiny = Global.shinies.has(Global.current[i])
 	Global.RemoveMinThreshold.connect(func():
 		slicesmod[0] *= 0)
 	Global.IncreaseJustRightThreshold.connect(func():

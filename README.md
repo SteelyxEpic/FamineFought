@@ -14,10 +14,13 @@ The game has 3 core mechanics:
 When you pair the right types of food together, you'll get a little bonus. More on this later!~
 ### Combo Evolution
 When you did a combo within a certain condition (figure that out yourself <3), you can unlock an evolution which you can toggle on or off during setup
+### Food Evolution
+When you finish your entire supply during a run, your food can evolve!~ Doubling its value but also making it a bit more selfish
 ### Eat your own food
 If you right click on your food, you can eat it which makes the customers hungrier and might increase their treshold. (Widens the treshold so you won't lose)
 
-The game is all about managing your time, you get 90 seconds to serve as many customers as you can. The more satisfied customers, the more stars you'll get. Get a full 5 star rating and the final boss KaseOh (def not CaseOH) will appear and you'll have to defeat him!
+The game is all about managing your time, you get 90 seconds to serve as many customers as you can. The more satisfied customers, the more stars you'll get. 
+Get a full 5 star rating and the final boss KaseOh (def not CaseOH) will appear and you'll have to defeat him!
 Be warned, every time you don't satisfy the customer, you might lose time or you might lose stars
 
 ## Combos

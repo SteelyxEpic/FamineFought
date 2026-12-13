@@ -5,11 +5,12 @@ extends Node2D
 func _ready() -> void:
 	$next.pressed.connect(func():
 		Global.switchscene("res://main.tscn"))
-	var currentevo = Global.load_json()
+	var currentevo = Global.load_json()["combos"]
 	var combos = Global.load_json("combo.json")
 	for i in currentevo:
 		var check := CheckBox.new()
 		check.add_theme_font_size_override("font_size", 20)
+		check.add_theme_font_override("font", preload("uid://dgxwgp5tvt6m0"))
 		check.text = i
 		check.mouse_entered.connect(func():
 			$Title.text = i

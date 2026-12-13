@@ -13,7 +13,7 @@ signal transition
 signal IncreaseJustRightThreshold
 signal RemoveMinThreshold
 
-const JSON_PATH = "user://unlockedevolution.json"
+const JSON_PATH = "user://unlockedevos.json"
 var current = []
 var board
 var flavours
@@ -32,7 +32,10 @@ var Comboevo = []
 func load_json(file_path: String = JSON_PATH):
 	if not FileAccess.file_exists(file_path):
 		if file_path == JSON_PATH:
-			return []
+			return {
+				"food":[],
+				"combos":[]
+			}
 		print("File not found: ", file_path)
 		return null
 
@@ -86,7 +89,7 @@ func switchscene(scene):
 			get_viewport().gui_disable_input = false
 			emit_signal("transition")))
 
-func save_json(string_array: Array) -> void:
+func save_json(string_array: Dictionary) -> void:
 	var file = FileAccess.open(JSON_PATH, FileAccess.WRITE)
 	if file:
 		var json_string = JSON.stringify(string_array, "\t")

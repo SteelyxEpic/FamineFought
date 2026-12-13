@@ -9,6 +9,7 @@ var hovering = false
 var most := ""
 var fullness := 0.0
 var flavour = {}
+var foodgiven = 0
 
 func _ready() -> void:
 	
@@ -95,7 +96,7 @@ func check():
 				if $"..".requirements.has(x):
 					value = (i[x] * $"..".requirements[x] * 2 * multi[x]) / total
 				else:
-					value = (i[x] * multi[x])
+					value = (i[x] * multi[x]) / total
 				flavour[x] = flavour.get(x, 0) + value
 				fullness += value
 	else:
@@ -117,13 +118,15 @@ func reset(full = true):
 			i.par.amount += 1
 	if full:
 		Global.playsound("discard.wav")
+	else:
+		foodgiven += $CenterContainer3/HBoxContainer.get_child_count()
 	Global.emit_signal("check")
 	
 
 func checkfood(foods:Array):
 	$"..".slicesmod.assign([1.0, 1.0, 1.0])
 	if $"..".eaten:
-		$"..".slicesmod.assign([1.0, 1.0 * $"..".eat($"..".eaten), 1.0])
+		$"..".slicesmod.assign([1.0 / $"..".eat($"..".eaten), 1.0 * $"..".eat($"..".eaten), 1.0])
 	var types = []
 	var multiplier = {}
 	var count = {}

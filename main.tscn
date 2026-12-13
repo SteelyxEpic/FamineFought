@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://cx703lk3x36d3" path="res://timer.gd" id="26_xuqvo"]
 [ext_resource type="AudioStream" uid="uid://navxwbdmb0t2" path="res://sounds/ticktock.mp3" id="27_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://dp36qexqhlu8j" path="res://images/exit.png" id="28_xuqvo"]
+[ext_resource type="Script" uid="uid://dgohneai10f7u" path="res://endmenuscreen.gd" id="29_qsp4k"]
 
 [sub_resource type="Animation" id="Animation_efxa6"]
 length = 0.001
@@ -356,10 +357,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="hover" type="RichTextLabel" parent="CanvasGroup" unique_id=1254673666]
 visible = false
-offset_left = 153.0
-offset_top = 122.0
-offset_right = 376.0
-offset_bottom = 172.0
+offset_left = 411.0
+offset_top = 138.0
+offset_right = 634.0
+offset_bottom = 188.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
@@ -371,6 +372,29 @@ autowrap_mode = 0
 autowrap_trim_flags = 0
 vertical_alignment = 1
 script = ExtResource("6_7mycd")
+
+[node name="hover2" type="RichTextLabel" parent="CanvasGroup" unique_id=666461615]
+offset_left = 411.0
+offset_top = 138.0
+offset_right = 634.0
+offset_bottom = 292.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 30
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("6_7mycd")
+
+[node name="effect" type="VBoxContainer" parent="CanvasGroup/hover2" unique_id=1131216990]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 43.0
+offset_right = 241.0
+offset_bottom = 157.0
 
 [node name="reset" type="TextureButton" parent="." unique_id=773569965]
 offset_left = 969.0
@@ -410,8 +434,10 @@ offset_left = 84.0
 offset_top = 52.0
 offset_right = 386.0
 offset_bottom = 179.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 23
+text = "czvzczxczxczx"
 
 [node name="Requirements" type="VBoxContainer" parent="." unique_id=1914994648]
 visible = false
@@ -442,7 +468,6 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
-text = "dfdasfa"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -474,7 +499,7 @@ parameters/looping = true
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1894656664]
 offset_left = 19.0
 offset_top = 13.0
-offset_right = 63.0
+offset_right = 64.0
 offset_bottom = 628.0
 max_value = 200.0
 value = 200.0
@@ -488,6 +513,12 @@ script = ExtResource("26_xuqvo")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TextureProgressBar" unique_id=1969524145]
 stream = ExtResource("27_qsp4k")
 bus = &"SFX"
+
+[node name="ColorRect" type="ColorRect" parent="TextureProgressBar" unique_id=860890208]
+visible = false
+layout_mode = 0
+offset_right = 45.0
+color = Color(1, 0, 1, 0.35686275)
 
 [node name="cutscene" type="Node2D" parent="." unique_id=1818794506]
 visible = false
@@ -514,3 +545,164 @@ offset_bottom = 647.0
 texture_normal = ExtResource("28_xuqvo")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="endscreen" type="TextureRect" parent="." unique_id=1956418446]
+visible = false
+offset_left = 254.0
+offset_top = -650.0
+offset_right = 920.0
+texture = ExtResource("8_d13ii")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("29_qsp4k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="endscreen" unique_id=1311527413]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 28.0
+offset_right = 509.0
+offset_bottom = 160.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "YOU WIN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="return" type="RichTextLabel" parent="endscreen" unique_id=982664218]
+visible = false
+layout_mode = 0
+offset_left = 161.0
+offset_top = 391.0
+offset_right = 511.0
+offset_bottom = 484.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "Returning in 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menu" type="VBoxContainer" parent="endscreen" unique_id=493095241]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 161.0
+offset_right = 660.0
+offset_bottom = 605.0
+theme_override_constants/separation = 30
+
+[node name="serve" type="HBoxContainer" parent="endscreen/menu" unique_id=236878882]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="endscreen/menu/serve" unique_id=1745371906]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "Customers served: "
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/serve" unique_id=1550291309]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "0/11"
+fit_content = true
+vertical_alignment = 1
+
+[node name="served" type="HBoxContainer" parent="endscreen/menu" unique_id=424237967]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="endscreen/menu/served" unique_id=2070225761]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "Food served: "
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/served" unique_id=869879954]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "0"
+fit_content = true
+vertical_alignment = 1
+
+[node name="eaten" type="HBoxContainer" parent="endscreen/menu" unique_id=641523368]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="endscreen/menu/eaten" unique_id=1573207387]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "Food eaten: "
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/eaten" unique_id=1529796473]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "0"
+fit_content = true
+vertical_alignment = 1
+
+[node name="satisfy" type="HBoxContainer" parent="endscreen/menu" unique_id=1627556959]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="endscreen/menu/satisfy" unique_id=1798819569]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 23
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "Customers satisfied: "
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/satisfy" unique_id=1303082174]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "0"
+fit_content = true
+vertical_alignment = 1

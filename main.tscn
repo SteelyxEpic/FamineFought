@@ -706,3 +706,39 @@ bbcode_enabled = true
 text = "0"
 fit_content = true
 vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="." unique_id=1202294453]
+offset_left = 88.0
+offset_top = 12.0
+offset_right = 264.0
+offset_bottom = 51.0
+
+[node name="TextureRect" type="TextureRect" parent="Stars" unique_id=1572090695]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Stars" unique_id=1124964899]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Stars" unique_id=119941718]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="Stars" unique_id=836643326]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="Stars" unique_id=1242364196]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

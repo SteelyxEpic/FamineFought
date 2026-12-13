@@ -6,6 +6,7 @@ const BUTTON = preload("uid://b783p6lphl0ug")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawnbuttons()
+	added(null)
 	for i in range(4):
 		$Current.get_child(i).pressed.connect(func():
 			if len(Global.current) > i:
@@ -13,13 +14,16 @@ func _ready() -> void:
 				Global.current.pop_at(i)
 				added(null))
 	$next.pressed.connect(func():
-		var tween = create_tween()
-		tween.tween_property(self, "position:y", -705.0, 2)
-		get_viewport().gui_disable_input = true
-		await tween.finished
-		get_viewport().gui_disable_input = false
-		hide()
-		$"../Evo".show()
+		if len(Global.current) == 4:
+			var tween = create_tween()
+			tween.tween_property(self, "position:y", -705.0, 2)
+			get_viewport().gui_disable_input = true
+			await tween.finished
+			get_viewport().gui_disable_input = false
+			hide()
+			$"../Evo".show()
+		else:
+			Global.playsound("cant.wav")
 )
 	
 func spawnbuttons():

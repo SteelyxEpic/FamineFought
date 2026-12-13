@@ -16,6 +16,7 @@ signal RemoveMinThreshold
 const JSON_PATH = "user://unlockedevos.json"
 var current = []
 var board
+var resist
 var flavours
 var money: int = 0:
 	set(new_value):
@@ -58,7 +59,7 @@ func highestvalue(dict: Dictionary):
 	if dict.is_empty():
 		return {"key": "", "value": 0}
 		
-	var max_key = null
+	var max_key = ""
 	var max_val = -INF
 	
 	for key in dict:

@@ -45,9 +45,9 @@ var current: float = 0.0:
 				$ColorRect.hide()
 		current = new_value
 		value = (current / maxtime) * 200.0
-		if current == 0 and visible:
-			await Global.playsound("lose.mp3")
+		if current <= 0 and visible and $"../endscreen/RichTextLabel".text != "YOU RAN OUT OF TIME":
 			$"../endscreen/RichTextLabel".text = "YOU RAN OUT OF TIME"
+			await Global.playsound("lose.mp3")
 			$"../endscreen".check()
 
 const TICK = preload("uid://4wpayp06pwdg")

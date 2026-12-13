@@ -104,6 +104,8 @@ func check():
 			for x in i.keys():
 				var value = 0
 				value = i[x] * multi[x]
+				if x == Global.resist:
+					value /= 2.0
 				flavour[x] = flavour.get(x, 0) + value
 				fullness += value
 	most = Global.highestvalue(flavour)["key"]

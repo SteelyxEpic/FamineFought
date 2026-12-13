@@ -17,6 +17,8 @@ var requirements = {}
 var eaten: String
 var kaseohtween
 var foodeaten: int
+const STAR = preload("uid://d3rjilg8ogqbm")
+const STARHALF = preload("uid://csre85rj2s564")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -68,7 +70,32 @@ func eat(item:String) -> float:
 			increase += float(requirements[i])/total
 	eaten = item
 	return increase
+
+func star(add:int):
+	var starfull = 0
+	for i in $Stars.get_children():
+		if i.texture == STAR:
+			starfull += 2
+		elif i.texture == STARHALF:
+			starfull += 1
+	print(starfull)
+	if starfull >= 3:
+		starfull -= 1
+	starfull += add
+	for i in $Stars.get_children():
+		i.texture = null
+	for i in $Stars.get_children():
+		if starfull >= 2:
+			i.texture = STAR
+			starfull-= 2
+		elif starfull == 1:
+			i.texture = STARHALF
+			starfull -= 1
+			break
+		else:
+			break
 		
+
 func freeze_frame(time_scale: float = 0.05, duration: float = 0.3) -> void:
 	Engine.time_scale = time_scale
 	await get_tree().create_timer(duration, true, false, true).timeout
@@ -78,7 +105,7 @@ func movekaseoh():
 	kaseohtween = create_tween()
 	kaseohtween.tween_property($Kaseoh, "position", Vector2(randf_range(-213.0, 728.0), randf_range(-16.0, 232.0)), 4)
 	kaseohtween.finished.connect(movekaseoh)
-	
+
 func check(x):
 	
 	if not $Kaseoh.visible:
@@ -88,6 +115,7 @@ func check(x):
 			slices[i]["value"] *= slicesmod[i]
 		if x > slices[0]["value"]:
 			if x - slices[0]["value"] > slices[1]["value"]:
+				star(1)
 				custext.get_child(0).text = "Too much..."
 				Global.playsound("bleh.wav")
 				$TextureProgressBar.current -= 10
@@ -103,6 +131,7 @@ func check(x):
 					$flash.modulate.a = 1
 					)
 			else:
+				star(2)
 				cussatisfied += 1
 				var treshold = (x - slices[0]["value"]) / slices[1]["value"]
 				$TextureProgressBar.current += 5
@@ -142,6 +171,7 @@ func check(x):
 							Global.Comboevo.append(i)
 				custext.get_child(0).text = "Thanks!"
 		else:
+			star(-1)
 			custext.get_child(0).text = "Not enough..."
 			Global.playsound("eh.mp3")
 		var tween = create_tween()
@@ -153,7 +183,11 @@ func check(x):
 		await $Person/AnimationPlayer.animation_finished
 		slicesmod = [1, 1, 1]
 		cusserved += 1
-		if cusserved == 10:
+		var spawn = true
+		for i in $Stars.get_children():
+			if not i.texture == STAR:
+				spawn = false
+		if spawn:
 			$Person.hide()
 			$Board.hide()
 			$CenterContainer.hide()
@@ -218,10 +252,12 @@ func kaseoh(_x):
 					kaseohtween.stop()
 					await Global.playsound("victory.mp3").finished
 					won = true
-					$"../endscreen".check()
+					$"endscreen".check()
 				break
 		if won:
 			break
+		$Requirements/Personality.text = "EVERYTHING BUT " + Global.board.most
+		Global.resist = Global.board.most
 		if not found:
 			var value = VALUE.instantiate()
 			value.get_child(0).text = i

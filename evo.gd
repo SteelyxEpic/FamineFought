@@ -13,14 +13,17 @@ func _ready() -> void:
 		check.add_theme_font_override("font", preload("uid://dgxwgp5tvt6m0"))
 		check.text = i
 		check.mouse_entered.connect(func():
+			Global.playsound("selection.wav")
 			$Title.text = i
 			$Title2.text = combos[i]["Evo"]["name"])
 		check.toggled.connect(func(t):
 			if t:
+				Global.playsound("place.wav")
 				Global.Comboevo.append(i)
 				check.add_theme_font_size_override("font_size", 40)
 				check.text = combos[i]["Evo"]["name"]
 			else:
+				Global.playsound("remove.wav")
 				Global.Comboevo.erase(i)
 				check.add_theme_font_size_override("font_size", 20)
 				check.text = i)

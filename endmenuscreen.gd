@@ -11,11 +11,11 @@ func check():
 	await tween.finished
 	tween = create_tween()
 	tween.tween_method(func(x):
-		if str(x) + "/11" != $menu/serve/RichTextLabel3.text:
+		if str(x) != $menu/serve/RichTextLabel3.text:
 			if audio:
 				audio.queue_free()
 			audio = Global.playsound("add.mp3")
-			$menu/serve/RichTextLabel3.text = str(x) + "/11", 0, $"..".cusserved, 1)
+			$menu/serve/RichTextLabel3.text = str(x), 0, $"..".cusserved, 1)
 	await tween.finished
 	tween = create_tween()
 	tween.tween_method(func(x):

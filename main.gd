@@ -166,6 +166,7 @@ func check(x):
 						var data = Global.load_json()
 						if not data["combos"].has(i):
 							Global.playsound("tada.wav")
+							Global.unlocked.append(i)
 							data["combos"].append(i)
 							print(data)
 							Global.save_json(data)

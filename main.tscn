@@ -595,10 +595,10 @@ vertical_alignment = 1
 [node name="return" type="RichTextLabel" parent="endscreen" unique_id=982664218]
 visible = false
 layout_mode = 0
-offset_left = 161.0
-offset_top = 391.0
-offset_right = 511.0
-offset_bottom = 484.0
+offset_left = 165.0
+offset_top = 505.0
+offset_right = 515.0
+offset_bottom = 598.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 50
@@ -610,10 +610,10 @@ vertical_alignment = 1
 
 [node name="menu" type="VBoxContainer" parent="endscreen" unique_id=493095241]
 layout_mode = 0
-offset_left = 144.0
-offset_top = 161.0
-offset_right = 660.0
-offset_bottom = 605.0
+offset_left = 149.0
+offset_top = 155.0
+offset_right = 525.0
+offset_bottom = 499.0
 theme_override_constants/separation = 30
 
 [node name="serve" type="HBoxContainer" parent="endscreen/menu" unique_id=236878882]
@@ -633,14 +633,15 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/serve" unique_id=1550291309]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
 theme_override_font_sizes/normal_font_size = 25
 theme_override_font_sizes/bold_font_size = 50
 bbcode_enabled = true
-text = "0/11"
+text = "0
+"
 fit_content = true
 vertical_alignment = 1
 
@@ -661,7 +662,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/served" unique_id=869879954]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
@@ -689,7 +690,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/eaten" unique_id=1529796473]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
@@ -717,7 +718,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="endscreen/menu/satisfy" unique_id=1303082174]
-custom_minimum_size = Vector2(256, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_lquwl")
@@ -726,6 +727,18 @@ theme_override_font_sizes/bold_font_size = 50
 bbcode_enabled = true
 text = "0"
 fit_content = true
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="endscreen/menu" unique_id=1443262579]
+layout_mode = 2
+
+[node name="unlock" type="RichTextLabel" parent="endscreen/menu/ScrollContainer" unique_id=1490746130]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_lquwl")
+theme_override_font_sizes/normal_font_size = 20
+fit_content = true
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Stars" type="HBoxContainer" parent="." unique_id=1202294453]

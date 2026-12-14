@@ -19,6 +19,8 @@ func _ready() -> void:
 		hovering = e)
 	ori = global_position
 	mouse_entered.connect(func(): 
+		Global.playsound("click.mp3")
+		modulate.a = 0.8
 		mousein = true
 		for i in $CenterContainer3/HBoxContainer.get_children():
 			if i.self_modulate.a == 0:
@@ -27,6 +29,7 @@ func _ready() -> void:
 		if $"..".current and $CenterContainer3/HBoxContainer.get_child_count() < 3:
 			$"..".current.board = self)
 	mouse_exited.connect(func(): 
+		modulate.a = 1
 		mousein = false
 		if $"..".current:
 			$"..".current.board = null)
@@ -127,9 +130,10 @@ func reset(full = true):
 		else:
 			if i.par.amount == 0:
 				var data = Global.load_json()
-				if not data["food"].has(i):
+				if not data["food"].has(i.par.food):
 					Global.playsound("tada.wav")
-					data["food"].append(i)
+					Global.unlocked.append(i.par.food)
+					data["food"].append(i.par.food)
 					print(data)
 					Global.save_json(data)
 	if full:

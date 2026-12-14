@@ -41,6 +41,20 @@ func check():
 			audio = Global.playsound("add.mp3")
 			$menu/satisfy/RichTextLabel3.text = str(x), 0, $"..".cussatisfied, 1)
 	await tween.finished
+	tween = create_tween()
+	tween.tween_method(func(x):
+		if not $menu/unlock.text.find(Global.unlocked[x]):
+			var data = Global.load_json("food.json")
+			if audio:
+				audio.queue_free()
+			audio = Global.playsound("add.mp3")
+			$menu/unlock.text += "\nUnlocked " + Global.unlocked[x]
+			if data.keys().has(Global.unlocked[x]):
+				$menu/unlock.text += " shiny", 0, len(Global.unlocked) - 1, len(Global.unlocked) * 2)
+	Global.unlocked = []
+	await tween.finished
+	Global.switchscene("res://start.tscn")
+	await tween.finished
 	$return.show()
 	tween = create_tween()
 	tween.tween_method(func(x):

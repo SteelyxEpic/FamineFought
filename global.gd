@@ -16,6 +16,7 @@ signal RemoveMinThreshold
 const JSON_PATH = "user://unlockedevos.json"
 var current = []
 var shinies = []
+var unlocked = []
 var board
 var resist
 var flavours

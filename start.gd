@@ -15,11 +15,21 @@ func _ready() -> void:
 				Global.playsound("remove.wav")
 				Global.current.pop_at(i)
 				added(null))
+		$Current.get_child(i).mouse_entered.connect(func():
+			if len(Global.current) > i:
+				$RichTextLabel.show()
+			$Current.get_child(i).modulate.a = 0.8
+			Global.playsound("click.mp3"))
+		$Current.get_child(i).mouse_exited.connect(func():
+			$RichTextLabel.hide()
+			$Current.get_child(i).modulate.a = 1)
+			
 	$next.pressed.connect(func():
 		if len(Global.current) == 4:
 			var tween = create_tween()
 			tween.tween_property(self, "position:y", -705.0, 2)
 			get_viewport().gui_disable_input = true
+			Global.playsound("add.mp3")
 			await tween.finished
 			get_viewport().gui_disable_input = false
 			hide()

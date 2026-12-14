@@ -4,6 +4,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$next.pressed.connect(func():
+		Global.playsound("add.mp3")
 		Global.switchscene("res://main.tscn"))
 	var currentevo = Global.load_json()["combos"]
 	var combos = Global.load_json("combo.json")

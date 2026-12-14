@@ -182,6 +182,7 @@ func checkfood(foods:Array):
 				break
 		if allowcombo:
 			if Global.Comboevo.has(i):
+				Global.playsound("comboevo.mp3")
 				types.append("[font_size=28][pulse freq=3.0][color=#ff0000]" + combo[i]["Evo"]["name"] + "[/color][/pulse][/font_size]")
 				for combomult in combo[i]["Evo"]["Increase"].keys():
 					multiplier[combomult] *= combo[i]["Evo"]["Increase"][combomult]
@@ -189,6 +190,7 @@ func checkfood(foods:Array):
 					Global.emit_signal(effect)
 						
 			else:
+				Global.playsound("combo.mp3")
 				Global.currentcombos.append(i)
 				types.append(i)
 				for combomult in combo[i]["Increase"].keys():

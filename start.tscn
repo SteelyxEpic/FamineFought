@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://yt8o36v3nr74" path="res://images/logo.png" id="6_4a3qj"]
 [ext_resource type="Script" uid="uid://cj8oqetq3ff5k" path="res://startmain.gd" id="7_da165"]
 [ext_resource type="Texture2D" uid="uid://dweq1fq5l3g12" path="res://images/anotherbutton.png" id="7_g38d0"]
+[ext_resource type="Script" uid="uid://hmsutqrdra0p" path="res://hovertext.gd" id="8_hwiky"]
 [ext_resource type="Texture2D" uid="uid://dy8in3mwae113" path="res://images/chef.png" id="9_gophc"]
 [ext_resource type="Script" uid="uid://etibcpqlkhlc" path="res://evo.gd" id="10_p0nl4"]
 [ext_resource type="Script" uid="uid://bxfpmn0r1kk7j" path="res://options.gd" id="12_r8ukj"]
@@ -300,6 +301,16 @@ texture_normal = ExtResource("5_g38d0")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="RichTextLabel" type="RichTextLabel" parent="select" unique_id=1946915295]
+visible = false
+offset_right = 141.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_oiuna")
+text = "Click to remove"
+script = ExtResource("8_hwiky")
+
 [node name="Main" type="Node2D" parent="." unique_id=667344518]
 script = ExtResource("7_da165")
 
@@ -534,6 +545,9 @@ text = "RETURN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="drag_ended" from="Options/sfx" to="Options" method="_on_sfx_drag_ended"]
 [connection signal="value_changed" from="Options/sfx" to="Options" method="_on_sfx_value_changed"]
 [connection signal="value_changed" from="Options/music" to="Options" method="_on_music_value_changed"]
+[connection signal="mouse_entered" from="Options/TextureButton3" to="Options" method="_on_texture_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="Options/TextureButton3" to="Options" method="_on_texture_button_3_mouse_exited"]
 [connection signal="pressed" from="Options/TextureButton3" to="Options" method="_on_texture_button_3_pressed"]

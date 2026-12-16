@@ -312,7 +312,6 @@ text = "Click to remove"
 script = ExtResource("8_hwiky")
 
 [node name="Main" type="Node2D" parent="." unique_id=667344518]
-visible = false
 script = ExtResource("7_da165")
 
 [node name="title" type="TextureRect" parent="Main" unique_id=208708300]
@@ -406,6 +405,7 @@ texture = ExtResource("9_gophc")
 stretch_mode = 5
 
 [node name="Evo" type="Node2D" parent="." unique_id=963303029]
+visible = false
 script = ExtResource("10_p0nl4")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Evo" unique_id=954203370]

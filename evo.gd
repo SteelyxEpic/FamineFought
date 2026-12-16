@@ -10,9 +10,11 @@ func _ready() -> void:
 	var combos = Global.load_json("combo.json")
 	if currentevo.is_empty():
 		var check := RichTextLabel.new()
-		check.add_theme_font_size_override("font_size", 20)
-		check.add_theme_font_override("font", preload("uid://dgxwgp5tvt6m0"))
+		check.add_theme_font_size_override("normal_font_size", 20)
+		check.add_theme_font_override("normal_font", preload("uid://dgxwgp5tvt6m0"))
 		check.text = "No evolutions yet! Play for a few runs first!~"
+		check.fit_content = true
+		$ScrollContainer/VBoxContainer.add_child(check)
 		
 	for i in currentevo:
 		var check := CheckBox.new()
